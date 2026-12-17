@@ -1,0 +1,17 @@
+{
+  "name": "이니셜랩 — 나만의 싸인·심볼·전자도장",
+  "short_name": "이니셜랩",
+  "description": "이름 하나로 8가지 싸인, 8가지 심볼·로고, 동물이 새겨진 8가지 퓨전 전자도장.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060b15",
+  "theme_color": "#070d18",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

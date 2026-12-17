@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이니셜랩 — 나만의 싸인·심볼·전자도장</title>
+<meta name="theme-color" content="#070d18">
+<meta name="description" content="이름만 넣으면 8가지 싸인, 8가지 심볼·로고, 동물이 새겨진 8가지 퓨전 전자도장이 0.1초에. 따라 그리기 연습과 투명 PNG·SVG 저장까지.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="이니셜랩">
+<meta property="og:title" content="이니셜랩 — 나만의 싸인·심볼·전자도장">
+<meta property="og:description" content="이름 하나로 8가지 싸인, 8가지 심볼·로고, 동물이 새겨진 8가지 퓨전 전자도장.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Single+Day&family=Song+Myung&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="22" r="20.2" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1"/>
+          <circle cx="22" cy="22" r="16.4" stroke="currentColor" stroke-opacity=".22" stroke-width=".8"/>
+          <text x="22" y="29.8" text-anchor="middle" font-family="'Gowun Batang', serif" font-size="22" font-weight="700" fill="currentColor">이</text>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>이니셜랩</strong>
+        <em>INITIAL LAB · 싸인 · 심볼 · 도장</em>
+      </span>
+    </div>
+    <button class="ghost-btn" id="installBtn" hidden>설치</button>
+  </header>
+
+  <main id="main">
+    <!-- ================= 싸인 ================= -->
+    <section class="panel is-active" id="panel-sign">
+      <div class="hero">
+        <h2>한 번의 서명,<br><span class="gold-text">오래 남는 인상</span></h2>
+        <p>이름을 넣으면 8가지 싸인이 곧바로 완성됩니다.</p>
+      </div>
+
+      <div class="field">
+        <label for="sigName">한글 이름</label>
+        <div class="input-wrap">
+          <input id="sigName" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="예: 김기영">
+          <button class="input-clear" id="sigClear" type="button" aria-label="입력 지우기">✕</button>
+        </div>
+        <div class="quick-row" id="sigQuick"></div>
+      </div>
+      <div class="field">
+        <label for="sigNameEn">영문 · 이니셜 <span class="opt">선택</span></label>
+        <input id="sigNameEn" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="예: GIYOUNG KIM">
+        <p class="hint">한글 4종은 한글 이름, 영문 4종은 영문 이름으로 그려집니다. 비워 두면 두 쪽 모두 한 이름으로 나옵니다.</p>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-head"><span>미리보기</span><span class="tag" id="sigStyleName">CEO 정갈체</span></div>
+        <div class="preview-paper sig-paper">
+          <canvas id="sigMain"></canvas>
+          <div class="preview-empty" id="sigEmpty">이름을 입력하면 싸인이 나타납니다</div>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>싸인 스타일</h3><span>한글 4 · 영문 4</span></div>
+      <div class="grid style-grid" id="sigGrid"></div>
+
+      <div class="section-head"><h3>잉크</h3></div>
+      <div class="swatches ink-swatches" id="sigInkRow"></div>
+
+      <div class="btn-grid">
+        <button class="btn primary span2" id="practiceBtn">따라 그리기 연습</button>
+        <button class="btn" id="sigPngTrans">투명 PNG</button>
+        <button class="btn" id="sigPngWhite">흰 배경 PNG</button>
+        <button class="btn gold span2" id="sigSave">보관함에 저장</button>
+      </div>
+      <p class="foot-note">PNG는 2000×680 고해상도 · 서명란·계약서에 바로 붙여넣기 좋습니다.</p>
+    </section>
+
+    <!-- ================= 심볼 · 로고 ================= -->
+    <section class="panel" id="panel-symbol">
+      <div class="hero">
+        <h2>이니셜 하나로,<br><span class="gold-text">브랜드의 얼굴</span></h2>
+        <p>심볼·모노그램부터 상호가 들어간 회사 로고까지.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="symMono">이니셜 · 한 글자</label>
+          <input id="symMono" type="text" maxlength="3" autocomplete="off" spellcheck="false" placeholder="KE / ㄷ">
+        </div>
+        <div class="field">
+          <label for="symName">상호 <span class="opt">선택</span></label>
+          <input id="symName" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="디딤에너지">
+        </div>
+      </div>
+      <div class="field">
+        <label for="symSub">업종 · 서브문구 <span class="opt">선택</span></label>
+        <input id="symSub" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="ENERGY &amp; HVAC">
+      </div>
+
+      <div class="seg" id="symShapeSeg" role="group" aria-label="로고 형태">
+        <button type="button" data-v="square" class="is-on">정방형 로고</button>
+        <button type="button" data-v="wide">가로형 로고</button>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-head"><span>미리보기</span><span class="tag" id="symTplName">원형 엠블럼</span></div>
+        <div class="preview-paper sym-paper" id="symPaper">
+          <canvas id="symMain"></canvas>
+          <div class="preview-empty" id="symEmpty">이니셜을 입력해 주세요</div>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>심볼 스타일</h3><span>8가지</span></div>
+      <div class="grid style-grid" id="symGrid"></div>
+
+      <div class="section-head"><h3>컬러 프리셋</h3></div>
+      <div class="swatches color-swatches" id="symColors"></div>
+
+      <div class="section-head"><h3>아이콘 소품</h3></div>
+      <div class="chips" id="symIcons"></div>
+
+      <details class="tune">
+        <summary>세부 조정 <span>글자 크기 · 기울기 · 자간</span></summary>
+        <label class="slider"><span>글자 크기</span><input type="range" id="symScale" min="60" max="140" step="1" value="100"><b id="symScaleV">100</b></label>
+        <label class="slider"><span>기울기</span><input type="range" id="symLean" min="-14" max="14" step="1" value="0"><b id="symLeanV">0°</b></label>
+        <label class="slider"><span>자간</span><input type="range" id="symTrack" min="0" max="26" step="1" value="6"><b id="symTrackV">6</b></label>
+      </details>
+
+      <div class="btn-grid">
+        <button class="btn primary" id="symPng">PNG 저장</button>
+        <button class="btn" id="symSvg">SVG 저장</button>
+        <button class="btn gold span2" id="symSave">보관함에 저장</button>
+      </div>
+      <p class="foot-note">PNG는 1024×1024(정방형) / 1600×1000(가로형), 배경 투명. SVG는 인쇄·간판에도 그대로.</p>
+    </section>
+
+    <!-- ================= 퓨전 전자도장 ================= -->
+    <section class="panel" id="panel-stamp">
+      <div class="hero">
+        <h2>찍는 순간,<br><span class="gold-text">품격이 남습니다</span></h2>
+        <p>동물·상징까지 새겨진 8가지 퓨전 전자도장.</p>
+      </div>
+
+      <div class="field">
+        <label for="stName">이름 · 상호</label>
+        <input id="stName" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="예: 김기영 / 디딤에너지">
+      </div>
+      <div class="field">
+        <label for="stSub">영문 · 업종 <span class="opt">선택</span></label>
+        <input id="stSub" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="ENERGY &amp; HVAC">
+      </div>
+
+      <div class="section-head"><h3>동물 · 상징</h3><span id="stAnimalLabel">8종 자동 배치</span></div>
+      <div class="chips animal-chips" id="stAnimals"></div>
+
+      <div class="preview-card">
+        <div class="preview-head"><span>미리보기</span><span class="tag" id="stDesignName">클래식 원형 인감</span></div>
+        <div class="preview-paper stamp-paper" id="stPaper">
+          <canvas id="stMain"></canvas>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>도장 스타일</h3><span>8가지</span></div>
+      <div class="grid style-grid" id="stGrid"></div>
+
+      <div class="section-head"><h3>인주 색</h3></div>
+      <div class="swatches color-swatches" id="stColors"></div>
+
+      <div class="switch-row">
+        <span>미세 인주 질감 <em>찍은 듯한 번짐과 얼룩</em></span>
+        <label class="switch"><input type="checkbox" id="stTexture" checked><i></i></label>
+      </div>
+
+      <div class="btn-grid">
+        <button class="btn primary span2" id="stPng">투명 PNG 저장</button>
+        <button class="btn gold span2" id="stSave">보관함에 저장</button>
+      </div>
+      <p class="foot-note">배경 투명 PNG(1024×1024) · 명함·계약서·간판 어디에나 찍어 넣을 수 있습니다.</p>
+    </section>
+
+    <!-- ================= 보관함 ================= -->
+    <section class="panel" id="panel-lib">
+      <div class="hero">
+        <h2>내 <span class="gold-text">보관함</span></h2>
+        <p>만든 싸인·로고·도장을 모아 두고 비교하세요.</p>
+      </div>
+      <div class="lib-tools">
+        <span id="libCount">0개</span>
+        <button class="mini-btn" id="libCompare">비교하기</button>
+      </div>
+      <div class="grid lib-grid" id="libGrid"></div>
+      <div class="empty-state" id="libEmpty">
+        <div class="es-mark">✧</div>
+        <strong>아직 저장한 작품이 없습니다</strong>
+        <p>마음에 드는 싸인을 만들어 보관함에 저장해 보세요.</p>
+      </div>
+      <div class="compare-bar" id="compareBar" hidden>
+        <span id="compareHint">비교할 항목 2개를 선택하세요</span>
+        <button class="mini-btn" id="compareCancel">취소</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="메인 메뉴">
+    <button class="tab is-on" data-tab="sign"><i>✍️</i><span>싸인</span></button>
+    <button class="tab" data-tab="symbol"><i>🔰</i><span>심볼</span></button>
+    <button class="tab" data-tab="stamp"><i>🏮</i><span>도장</span></button>
+    <button class="tab" data-tab="lib"><i>🗂️</i><span>보관함</span></button>
+  </nav>
+</div>
+
+<!-- ================= 따라 그리기 ================= -->
+<div class="sheet" id="practice" aria-hidden="true">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <button class="icon-btn" id="prClose" type="button" aria-label="닫기">✕</button>
+      <div class="sheet-title"><strong>따라 그리기 연습</strong><span id="prLabel"></span></div>
+      <button class="mini-btn gold" id="prSave" type="button">저장</button>
+    </header>
+    <div class="pad-wrap" id="padWrap">
+      <canvas id="pad"></canvas>
+      <div class="pad-note" id="padNote">반투명 가이드 위를 손가락으로 따라 그려보세요</div>
+    </div>
+    <div class="pad-tools">
+      <div class="pen-colors" id="penColors"></div>
+      <label class="slider slim"><span>굵기</span><input type="range" id="penWidth" min="1" max="18" step="1" value="3"></label>
+    </div>
+    <div class="pad-actions">
+      <button class="btn sm" id="prUndo">되돌리기</button>
+      <button class="btn sm" id="prClear">지우기</button>
+      <button class="btn sm" id="prGuide">가이드 끄기</button>
+      <button class="btn sm" id="prFree">자유 서명</button>
+    </div>
+    <p class="pad-hint">가이드가 흐리면 <b>자유 서명</b>으로 내 방식대로 그려도 됩니다. 저장하면 보관함에 들어갑니다.</p>
+  </div>
+</div>
+
+<!-- ================= 상세 보기 ================= -->
+<div class="sheet" id="detail" aria-hidden="true">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <button class="icon-btn" id="dtClose" type="button" aria-label="닫기">✕</button>
+      <div class="sheet-title"><strong id="dtTitle">보관함</strong><span id="dtMeta"></span></div>
+      <button class="icon-btn danger" id="dtDelete" type="button" aria-label="삭제">🗑</button>
+    </header>
+    <div class="detail-paper" id="dtPaper"><canvas id="dtCanvas"></canvas></div>
+    <div class="btn-grid">
+      <button class="btn primary" id="dtPng">PNG 저장</button>
+      <button class="btn" id="dtSvg">SVG 저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="compare-modal" id="compareModal" aria-hidden="true">
+  <div class="compare-card">
+    <header><strong>나란히 비교</strong><button class="icon-btn" id="cmpClose" type="button">✕</button></header>
+    <div class="compare-grid" id="compareGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/core.js"></script>
+<script src="js/signature.js"></script>
+<script src="js/symbol.js"></script>
+<script src="js/stamp.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
