@@ -291,9 +291,9 @@ window.Stamp = (function () {
       c.beginPath(); c.ellipse(500, 500, 414, 338, 0, 0, Math.PI * 2); c.stroke();
       c.globalAlpha = 1;
       animal(c, o.animal, 500, 288, 150, paint);
-      const bo = ko ? 'Nanum Pen Script' : 'Parisienne';
+      const bo = ko ? 'Gaegu' : 'Parisienne';
       const s3 = fitSize(c, name, bo, 400, 196, 600, 0);
-      text(c, name, 500, 552, s3, bo, 400, paint, 'center', 0);
+      text(c, name, 500, 556, s3, bo, 500, paint, 'center', 0);
       sealChar(c, 500, 710, 88, paint);
     } else if (id === 'reverse') {
       // 붉은 바탕에 글씨를 음각

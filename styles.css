@@ -145,11 +145,11 @@ input[type="text"]:focus {
 .preview-paper canvas { display: block; width: 100%; }
 .sig-paper { aspect-ratio: 1000 / 340; }
 .sig-paper canvas { height: 100%; }
-.sym-paper { aspect-ratio: 1 / 1; }
-.sym-paper.wide { aspect-ratio: 1600 / 1000; }
+.sym-paper { aspect-ratio: 1 / 1; width: 100%; max-height: 380px; }
+.sym-paper.wide { aspect-ratio: 1600 / 1000; width: 100%; }
 .sym-paper canvas { height: 100%; object-fit: contain; }
-.stamp-paper { aspect-ratio: 1 / 1; }
-.stamp-paper.wide { aspect-ratio: 1400 / 620; }
+.stamp-paper { aspect-ratio: 1 / 1; width: 100%; max-height: 340px; }
+.stamp-paper.wide { aspect-ratio: 1400 / 620; width: 100%; }
 .stamp-paper canvas { height: 100%; }
 .preview-empty {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -392,7 +392,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 2px s
 
 .pad-wrap {
   position: relative; border-radius: 16px; overflow: hidden; background: #fffdf8;
-  aspect-ratio: 10 / 6.2; box-shadow: inset 0 0 30px rgba(120, 100, 60, 0.12);
+  aspect-ratio: 10 / 5.4; box-shadow: inset 0 0 30px rgba(120, 100, 60, 0.12);
   touch-action: none;
 }
 #pad { display: block; width: 100%; height: 100%; touch-action: none; }

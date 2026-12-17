@@ -6,7 +6,7 @@ window.Signa = (function () {
   const STYLES = [
     {
       id: 'clean', name: '정갈 볼펜', tag: '또박또박 결재용', pref: 'ko',
-      ko: { family: 'Nanum Myeongjo', weight: 700, size: 120, spacing: 6 },
+      ko: { family: 'Nanum Myeongjo', weight: 700, size: 124, spacing: -6 },
       en: { family: 'Cormorant Garamond', weight: 600, size: 112, spacing: 12 },
       lean: 0
     },
@@ -201,8 +201,7 @@ window.Signa = (function () {
         break;
       }
       case 'script': {
-        ops.push(line(x1 - size * 0.08, b(0.16), x1 + size * 0.42, b(-0.08), ink, 2.2, 0.85));
-        ops.push(dot(x1 + size * 0.52, b(0.02), 2.4, accent, 0.9));
+        ops.push(dot(x1 + size * 0.16, b(0.08), 2.6, accent, 0.9));
         ops.push(textO());
         break;
       }

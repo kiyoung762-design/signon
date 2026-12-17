@@ -1,5 +1,5 @@
 /* 이니셜랩 서비스 워커 — 온라인에서는 새 버전, 오프라인에서는 저장된 버전 */
-const CACHE = 'initiallab-v1';
+const CACHE = 'initiallab-v2';
 const CORE = [
   './',
   'index.html',

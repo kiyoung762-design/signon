@@ -135,7 +135,7 @@
       sub: sel.name,
       thumb: C.thumb(canvas, 420),
       payload: { text: sigText(sel), style: sel.id, ink: state.sig.ink }
-    }, '싸인을 보관함에 저장했습니다');
+    }, '싸인을 저장했습니다');
   }
 
   /* ---------- 심볼 ---------- */
@@ -226,7 +226,7 @@
       sub: tpl.name,
       thumb: C.thumb(canvas, 420),
       payload: JSON.parse(JSON.stringify(state.sym))
-    }, '로고를 보관함에 저장했습니다');
+    }, '로고를 저장했습니다');
   }
 
   /* ---------- 도장 ---------- */
@@ -356,7 +356,7 @@
       sub: d.name,
       thumb: C.thumb(canvas, 420),
       payload: JSON.parse(JSON.stringify(state.stamp))
-    }, '전자도장을 보관함에 저장했습니다');
+    }, '도장을 저장했습니다');
   }
 
   /* ---------- 보관함 ---------- */
@@ -572,7 +572,7 @@
     ctx.fillRect(0, 0, W, H);
     if (pad.guide && pad.guideOps) {
       ctx.save();
-      ctx.globalAlpha = 0.17;
+      ctx.globalAlpha = 0.2;
       C.paintOps(ctx, pad.guideOps, Signa.VB, W, H);
       ctx.restore();
     }
@@ -665,7 +665,7 @@
         try { u = canvas.toDataURL('image/webp', 0.85); } catch (e) { u = ''; }
         return u && u.indexOf('data:image/webp') === 0 ? u : canvas.toDataURL('image/png');
       })()
-    }, '연습 서명을 보관함에 저장했습니다');
+    }, '연습 서명을 저장했습니다');
     closePractice();
   }
 

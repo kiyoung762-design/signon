@@ -147,8 +147,8 @@ window.Symb = (function () {
     let box, nameX, nameY, subX, subY, align, ruleY;
     if (shape === 'square') {
       box = hasWord ? { cx: 500, cy: 336, r: 244 } : { cx: 500, cy: 500, r: 352 };
-      nameX = 500; nameY = 752; subX = 500; subY = 826; align = 'c';
-      ruleY = 676;
+      nameX = 500; nameY = 762; subX = 500; subY = 832; align = 'c';
+      ruleY = 654;
     } else {
       box = hasWord ? { cx: 400, cy: 500, r: 250 } : { cx: 800, cy: 500, r: 340 };
       nameX = 800; nameY = 528; subX = 804; subY = 606; align = 'l';
@@ -167,7 +167,7 @@ window.Symb = (function () {
       const maxNameW = shape === 'square' ? 800 : 700;
       if (name) {
         let sz = shape === 'square' ? 92 : 98;
-        const fitR = fit(name, nameFam, nameW, sz, track * 2.2, maxNameW, false);
+        const fitR = fit(name, nameFam, nameW, sz, track * 1.25, maxNameW, false);
         sz = fitR.size;
         if (shape === 'square' && sub) { /* 자리 확보 */ }
         ops.push(C.textOp(name, {
@@ -186,10 +186,8 @@ window.Symb = (function () {
         }));
       }
       if (shape === 'square') {
-        const half = 96;
-        ops.push(C.pathOp(`M${500 - half},${ruleY}h${half * 2 - 18}`, { stroke: accent, lw: 1.6, alpha: 0.9 }));
-        ops.push(C.pathOp(`M${500 + half - 10},${ruleY}h10`, { stroke: accent, lw: 1.6, alpha: 0.9 }));
-        ops.push(C.pathOp(sparkleD(500 + half - 4, ruleY, 5.5), { fill: accent }));
+        ops.push(C.pathOp(`M${500 - 34},${ruleY}h68`, { stroke: accent, lw: 1.8, alpha: 0.85 }));
+        ops.push(C.pathOp(sparkleD(500, ruleY, 5), { fill: accent }));
       } else {
         ops.push(C.pathOp(`M722,${330}V${690}`, { stroke: soft, lw: 1.4, alpha: 0.5 }));
       }
