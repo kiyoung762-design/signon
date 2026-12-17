@@ -138,7 +138,7 @@ window.Symb = (function () {
         [cx + r * 1.16, cy - r * 0.3 + hh], [cx - r * 1.16, cy + r * 0.1 + hh]];
       ops.push(C.pathOp(poly(band), { fill: o.accent }));
       ops.push(C.pathOp(poly([[cx - r * 1.16, cy + r * 0.1 - hh], [cx - r * 1.16, cy + r * 0.1 + hh], [cx - r * 1.24, cy + r * 0.1]]), { fill: o.accent, alpha: 0.85 }));
-      monoDraw(ops, box, o, { dy: -r * 0.12, factor: 0.84, fill: o.ink });
+      monoDraw(ops, box, o, { dy: -r * 0.1, factor: 0.68, fill: o.ink });
     },
     /* 5. 중첩 타이포 */
     overlap(ops, box, o) {
@@ -184,7 +184,7 @@ window.Symb = (function () {
       ops.push(C.pathOp(roundRect(cx - s / 2, cy - s / 2, s, s, r * 0.2), { fill: o.ink, rot: [cx, cy, -12] }));
       ops.push(C.pathOp(roundRect(cx - s / 2 + r * 0.12, cy - s / 2 + r * 0.12, s - r * 0.24, s - r * 0.24, r * 0.14), { stroke: o.accent, lw: r * 0.016, alpha: 0.85, rot: [cx, cy, -12] }));
       ops.push(C.textOp(o.mono, {
-        x: cx, y: cy + r * 0.3, size: r * 0.86 * o.scale,
+        x: cx, y: cy + r * 0.24, size: r * 0.68 * o.scale,
         family: isKo(o.mono) ? 'Gowun Batang' : 'Cinzel', weight: isKo(o.mono) ? 800 : 700,
         fill: o.paper, anchor: 'c', lean: -12
       }));
