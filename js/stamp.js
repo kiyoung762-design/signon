@@ -98,14 +98,14 @@ window.Stamp = (function () {
     {
       id: 'heart', name: '손그림 하트', tag: '캘리 · 하트 프레임', icon: '💗', kind: 'cali',
       frame: 'heart', frameBox: [120, 190, 880, 880], frameW: 9,
-      box: [316, 356, 684, 668], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.22,
+      box: [316, 424, 684, 716], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.22,
       point: 'sparkle', pointAt: [874, 286, 38]
     },
     {
       id: 'cloud', name: '구름 낙관', tag: '캘리 · 구름 테두리', icon: '☁️', kind: 'cali',
       frame: 'cloud', frameBox: [130, 160, 870, 836], frameW: 9,
-      box: [300, 330, 700, 700], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.16,
-      point: 'clover', pointAt: [500, 762, 44]
+      box: [306, 326, 694, 648], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.14,
+      point: 'clover', pointAt: [500, 726, 40]
     },
     {
       id: 'diamond', name: '마름모 캘리', tag: '캘리 · 마름모 테두리', icon: '🔶', kind: 'cali',
@@ -125,7 +125,7 @@ window.Stamp = (function () {
   const Pen = window.Pen;
 
   function wobble(pts, amp, seed) {
-    const out = Pen.resample(pts, 5);
+    const out = Pen.resample(pts, 8);
     return out.map((p, i) => [
       p[0] + Math.sin(i * 0.61 + seed) * amp,
       p[1] + Math.cos(i * 0.83 + seed * 1.7) * amp
@@ -134,7 +134,7 @@ window.Stamp = (function () {
 
   function penLine(pts, w, color, o) {
     o = o || {};
-    const d = Pen.ribbonOf(wobble(pts, o.amp == null ? 2.4 : o.amp, o.seed || 0), {
+    const d = Pen.ribbonOf(wobble(pts, o.amp == null ? 0.9 : o.amp, o.seed || 0), {
       w, tin: 0.5, tout: 0.3, inSpan: 0.06, outSpan: 0.1, press: 0.08
     });
     return d ? C.pathOp(d, { fill: color, alpha: o.alpha == null ? 1 : o.alpha }) : null;
@@ -217,11 +217,11 @@ window.Stamp = (function () {
         + `L${N(cx - s)},${N(cy)} L${N(cx - k)},${N(cy - k)} Z`;
       ops.push(C.pathOp(d, { fill: ink }));
     } else if (kind === 'clover') {
-      const r = s * 0.36;
-      [[-0.62, -0.62], [0.62, -0.62], [-0.62, 0.62], [0.62, 0.62]].forEach(([dx, dy]) => {
+      const r = s * 0.30;
+      [[-0.36, -0.36], [0.36, -0.36], [-0.36, 0.36], [0.36, 0.36]].forEach(([dx, dy]) => {
         ops.push(C.circleOp(cx + dx * s, cy + dy * s, r, { fill: ink }));
       });
-      ops.push(C.pathOp(`M${N(cx)},${N(cy)} L${N(cx + s * 0.5)},${N(cy + s * 0.95)}`, { stroke: ink, lw: s * 0.16 }));
+      ops.push(C.pathOp(`M${N(cx)},${N(cy + s * 0.3)} L${N(cx + s * 0.28)},${N(cy + s * 0.85)}`, { stroke: ink, lw: s * 0.14 }));
     }
     return ops;
   }
@@ -232,7 +232,7 @@ window.Stamp = (function () {
     const name = (o.name || '').trim();
     const ops = [];
     if (d.frame) {
-      const p = penLine(frameOf(d.frame, d.frameBox), d.frameW || 9, ink, { amp: 2.2, seed: 3.4 });
+      const p = penLine(frameOf(d.frame, d.frameBox), d.frameW || 9, ink, { amp: 1.0, seed: 3.4 });
       if (p) ops.push(p);
     }
     if (name) {
