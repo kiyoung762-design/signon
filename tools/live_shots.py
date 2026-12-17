@@ -55,6 +55,8 @@ with sync_playwright() as p:
     # 3) 심볼
     pg.click('.tab[data-tab="symbol"]')
     pg.wait_for_timeout(1000)
+    pg.evaluate("document.querySelector('#panel-symbol .preview-card').scrollIntoView({block:'center'})")
+    pg.wait_for_timeout(500)
     pg.screenshot(path=str(OUT / "04-심볼-로고.png"))
     pg.evaluate("window.scrollTo(0, 640)")
     pg.wait_for_timeout(500)
@@ -64,6 +66,8 @@ with sync_playwright() as p:
     pg.click('.tab[data-tab="stamp"]')
     pg.evaluate("window.scrollTo(0,0)")
     pg.wait_for_timeout(1200)
+    pg.evaluate("document.querySelector('#panel-stamp .preview-card').scrollIntoView({block:'center'})")
+    pg.wait_for_timeout(600)
     pg.screenshot(path=str(OUT / "06-전자도장.png"))
     pg.evaluate("document.querySelector('#stGrid').scrollIntoView({block:'center'})")
     pg.wait_for_timeout(800)

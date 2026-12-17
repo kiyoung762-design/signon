@@ -148,7 +148,7 @@ input[type="text"]:focus {
 .sym-paper { aspect-ratio: 1 / 1; width: 100%; max-height: 380px; }
 .sym-paper.wide { aspect-ratio: 1600 / 1000; width: 100%; }
 .sym-paper canvas { height: 100%; object-fit: contain; }
-.stamp-paper { aspect-ratio: 1 / 1; width: 100%; max-height: 340px; }
+.stamp-paper { aspect-ratio: 1 / 1; width: 100%; max-height: 310px; }
 .stamp-paper.wide { aspect-ratio: 1400 / 620; width: 100%; }
 .stamp-paper canvas { height: 100%; }
 .preview-empty {
