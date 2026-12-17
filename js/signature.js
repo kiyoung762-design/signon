@@ -20,7 +20,7 @@ window.Signa = (function () {
     {
       id: 'flow', name: '흐름 사인', tag: '한 붓으로 흐르게', pref: 'ko', script: 'ko',
       pen: 7.4, slant: 9, track: 0.95, gap: 2, jit: 1.1, merge: 0,
-      flourish: ['return', 'lead'], ends: 'taper'
+      flourish: ['return'], ends: 'taper'
     },
     {
       id: 'quick', name: '질주 사인', tag: '빠르게 긋는 사인', pref: 'ko', script: 'ko',
@@ -35,7 +35,7 @@ window.Signa = (function () {
     {
       id: 'script', name: '시그니처 스크립트', tag: '클래식 사인', pref: 'en', script: 'en',
       pen: 5.6, slant: 10, track: 1.02, gap: 2, jit: 0.9, merge: 0, firstScale: 1.12,
-      flourish: ['return', 'lead'], ends: 'taper', caps: false
+      flourish: ['return'], ends: 'taper', caps: false
     },
     {
       id: 'casual', name: '캐주얼 펜', tag: '손글씨 느낌', pref: 'en', script: 'en',
@@ -199,9 +199,9 @@ window.Signa = (function () {
         flour.push(P.smoothPts(pts, 0.22));
       } else if (f === 'return') {
         // 오른쪽에서 왼쪽으로 되돌아 훑는 스우시
-        const y = baseY + emH * 0.22;
-        const sx = exitP[0];
-        const pts = [[sx, exitP[1]], [sx + 14, y + 2], [x1 - 8, y + 6], [(x0 + x1) / 2, y + 10], [x0 - 16, y + 1]];
+        const y = baseY + emH * 0.2;
+        const sx = x1 + 8;
+        const pts = [[sx, y - 8], [sx - 18, y - 1], [(x0 + x1) / 2, y + 6], [x0 - 14, y - 2]];
         flour.push(P.smoothPts(pts, 0.45));
       } else if (f === 'tail') {
         const sx = exitP[0];
