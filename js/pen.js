@@ -99,6 +99,31 @@ window.Pen = (function () {
     return out;
   }
 
+  /* 뾰족한 모서리를 살짝 둥글려 리본이 꼬이지 않게 */
+  function fillet(pts, rad) {
+    if (pts.length < 3 || rad <= 0) return pts;
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+      const v1x = p1[0] - p0[0], v1y = p1[1] - p0[1];
+      const v2x = p2[0] - p1[0], v2y = p2[1] - p1[1];
+      const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
+      if (!l1 || !l2) { out.push(p1); continue; }
+      const cos = (v1x * v2x + v1y * v2y) / (l1 * l2);
+      if (cos > 0.93) { out.push(p1); continue; }
+      const r = Math.min(rad, l1 * 0.45, l2 * 0.45);
+      const ax = p1[0] - (v1x / l1) * r, ay = p1[1] - (v1y / l1) * r;
+      const bx = p1[0] + (v2x / l2) * r, by = p1[1] + (v2y / l2) * r;
+      out.push([ax, ay]);
+      for (let k = 1; k <= 7; k++) {
+        const t = k / 7, mt = 1 - t;
+        out.push([mt * mt * ax + 2 * mt * t * p1[0] + t * t * bx, mt * mt * ay + 2 * mt * t * p1[1] + t * t * by]);
+      }
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+
   const smooth = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
 
   /* ---------- 점 배열 → 굵기가 흐르는 리본 path ---------- */
@@ -112,7 +137,7 @@ window.Pen = (function () {
     const press = o.press == null ? 0.22 : o.press;
     const step = o.step || (base > 7 ? 0.9 : 0.7);
 
-    const P = resample(pts, step);
+    const P = resample(o.sharp ? pts : fillet(pts, base * (o.filletK == null ? 0.85 : o.filletK)), step);
     if (P.length < 2) return null;
     const L = [], R = [];
     for (let i = 0; i < P.length; i++) {
@@ -235,7 +260,7 @@ window.Pen = (function () {
   }
 
   return {
-    flatten, resample, ribbonOf, stroke, ringPts, ring, dotOp,
+    flatten, resample, ribbonOf, fillet, stroke, ringPts, ring, dotOp,
     bbox, map, place, rotate, slant, shift, scaleS, smoothPts, smooth, N
   };
 })();

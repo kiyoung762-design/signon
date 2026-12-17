@@ -14,33 +14,33 @@ window.Signa = (function () {
   const STYLES = [
     {
       id: 'clean', name: '정갈 결재', tag: '또박또박 결재용', pref: 'ko', script: 'ko',
-      pen: 7.0, slant: 5, track: 1.02, gap: 6, jit: 0.5, merge: 0,
+      pen: 7.0, slant: 5, track: 0.96, gap: 4, jit: 0.5, merge: 0,
       flourish: ['rule'], ends: 'both'
     },
     {
       id: 'flow', name: '흐름 사인', tag: '한 붓으로 흐르게', pref: 'ko', script: 'ko',
-      pen: 7.4, slant: 9, track: 1.0, gap: 0, jit: 1.1, merge: 0, koJoin: true,
+      pen: 7.4, slant: 9, track: 0.95, gap: 2, jit: 1.1, merge: 0,
       flourish: ['return', 'lead'], ends: 'taper'
     },
     {
       id: 'quick', name: '질주 사인', tag: '빠르게 긋는 사인', pref: 'ko', script: 'ko',
-      pen: 7.0, slant: 13, track: 0.97, gap: 1, jit: 2.2, merge: 0, koJoin: true,
+      pen: 7.0, slant: 13, track: 0.93, gap: 2, jit: 2.2, merge: 0,
       flourish: ['tail', 'cross'], ends: 'taper', bounce: 2.2
     },
     {
       id: 'one', name: '한 글자 사인', tag: '성(姓)만 크게', pref: 'ko', script: 'ko',
-      pen: 7.2, slant: 8, track: 1.04, gap: 16, jit: 0.8, merge: 0,
-      firstScale: 1.62, restScale: 0.62, ring: true, flourish: ['rule'], ends: 'taper'
+      pen: 7.2, slant: 8, track: 1.0, gap: 14, jit: 0.8, merge: 0,
+      firstScale: 1.62, restScale: 0.6, ring: true, flourish: [], ends: 'taper'
     },
     {
       id: 'script', name: '시그니처 스크립트', tag: '클래식 사인', pref: 'en', script: 'en',
-      pen: 5.6, slant: 12, track: 0.98, gap: 0, jit: 0.9, merge: 400, join: true,
+      pen: 5.6, slant: 10, track: 1.02, gap: 2, jit: 0.9, merge: 0, firstScale: 1.12,
       flourish: ['return', 'lead'], ends: 'taper', caps: false
     },
     {
       id: 'casual', name: '캐주얼 펜', tag: '손글씨 느낌', pref: 'en', script: 'en',
-      pen: 6.8, slant: 8, track: 0.97, gap: 1, jit: 2.6, merge: 400, join: true,
-      flourish: ['garland'], ends: 'taper', caps: false, bounce: 1.8
+      pen: 6.8, slant: 6, track: 1.0, gap: 3, jit: 2.4, merge: 0,
+      flourish: ['rule'], ends: 'taper', caps: false, bounce: 1.8
     },
     {
       id: 'board', name: '보드룸 세리프', tag: '서명란 클래식', pref: 'en', script: 'en',
@@ -75,9 +75,8 @@ window.Signa = (function () {
     return { strokes, w: 90 };
   }
   function enUnit(ch, caps) {
-    const isUp = caps || /[A-Z]/.test(ch);
     const key = ch.toLowerCase();
-    const g = isUp ? (G.EN_UPPER[key] || G.EN_LOWER[key]) : G.EN_LOWER[key];
+    const g = G.EN_UPPER[key] || G.EN_LOWER[key];
     if (!g) return null;
     const strokes = [];
     for (const d of g.d) {
@@ -90,7 +89,7 @@ window.Signa = (function () {
     let first = true;
     for (const raw of str) {
       if (raw === ' ') { out.push({ space: true, w: 30 }); first = false; continue; }
-      const ch = caps ? raw.toUpperCase() : (first || false) ? raw.toUpperCase() : raw.toLowerCase();
+      const ch = caps ? raw.toUpperCase() : (first ? raw.toUpperCase() : raw.toUpperCase());
       const u = enUnit(ch, caps);
       if (u) { u.ch = ch; out.push(u); }
       first = false;
@@ -194,20 +193,20 @@ window.Signa = (function () {
     (st.flourish || []).forEach((f) => {
       if (f === 'rule') {
         // 마지막 획 끝에서 툭 내려와 왼쪽으로 긋는 밑줄
-        const y = baseY + emH * 0.34;
-        const sx = exitP[0];
-        const pts = [[sx, exitP[1]], [Math.max(sx + 10, x1 + 14), y - 5], [(x0 + x1) / 2, y + 1], [x0 - 12, y - 3]];
-        flour.push(P.smoothPts(pts, 0.32));
+        const y = baseY + emH * 0.32;
+        const sx = x1 + 12;
+        const pts = [[sx, y - 6], [sx - 16, y - 2], [(x0 + x1) / 2, y + 2], [x0 - 10, y - 1]];
+        flour.push(P.smoothPts(pts, 0.22));
       } else if (f === 'return') {
         // 오른쪽에서 왼쪽으로 되돌아 훑는 스우시
-        const y = baseY + emH * 0.24;
+        const y = baseY + emH * 0.22;
         const sx = exitP[0];
-        const pts = [[sx, exitP[1]], [sx + 16, y + 4], [x1 - 6, y + 8], [(x0 + x1) / 2, y + 12], [x0 - 18, y + 2]];
-        flour.push(P.smoothPts(pts, 0.6));
+        const pts = [[sx, exitP[1]], [sx + 14, y + 2], [x1 - 8, y + 6], [(x0 + x1) / 2, y + 10], [x0 - 16, y + 1]];
+        flour.push(P.smoothPts(pts, 0.45));
       } else if (f === 'tail') {
         const sx = exitP[0];
-        const pts = [[sx, exitP[1]], [sx + 20, -8], [sx + 38, -26], [sx + 60, -48]];
-        flour.push(P.smoothPts(pts, 0.75));
+        const pts = [[sx, exitP[1]], [sx + 16, -10], [sx + 30, -24], [sx + 44, -38]];
+        flour.push(P.smoothPts(pts, 0.7));
       } else if (f === 'cross') {
         const y = baseY + emH * 0.22;
         const pts = [[x1 + 16, -10], [x1 - 4, y - 6], [(x0 + x1) / 2, y + 2], [x0 + 4, y - 2], [x0 - 12, y - 12]];
