@@ -7,7 +7,7 @@
 
   const state = {
     tab: 'sign',
-    sig: { name: '김기영', en: 'GIYOUNG', style: 'clean', ink: 'ink' },
+    sig: { name: '김기영', en: 'GIYOUNG', style: 'loop', ink: 'ink' },
     sym: { mono: 'DE', name: '디딤에너지', sub: 'ENERGY & HVAC', template: 'ring', preset: 'navy', icon: 'none', scale: 100, lean: 0, track: 6, shape: 'square' },
     stamp: { name: '김기영', design: 'tiger', color: 'red', mode: 'knock', texture: true },
     entries: [],
@@ -122,6 +122,117 @@
     });
     C.downloadCanvas(canvas, `이니셜랩-싸인-${slug(sigText(sel))}-${sel.id}${kind === 'white' ? '-흰배경' : ''}.png`);
     toast(kind === 'white' ? '흰 배경 PNG로 저장했습니다' : '투명 PNG로 저장했습니다');
+  }
+
+  /* ---------- A4 연습지 (프린트해서 볼펜으로 따라 쓰기) ---------- */
+  function exportPracticeSheet() {
+    const sel = Signa.STYLES.find((s) => s.id === state.sig.style) || Signa.STYLES[0];
+    const text = sigText(sel);
+    if (!text) { toast('이름을 먼저 입력해 주세요'); return; }
+    const r = buildSig(sel.id);
+
+    const W = 1240, H = 1754;               // A4 150dpi
+    const M = 84;                            // 좌우 여백
+    const cols = 2, rows = 4;
+    const top = 236, bottom = 1662;
+    const cellW = (W - M * 2) / cols;
+    const cellH = (bottom - top) / rows;
+    const pad = 18;
+    const innerW = cellW - pad * 2;
+    const innerH = Math.round(innerW / (Signa.VB[0] / Signa.VB[1]));
+    const gray = '#8b8579';
+
+    const canvas = C.makeCanvas(W, H, (ctx) => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      /* 머리말 */
+      ctx.fillStyle = '#a9a294';
+      ctx.font = Core.fontStr(19, 'Montserrat', 500);
+      ctx.textAlign = 'left';
+      ctx.fillText('INITIAL LAB  ·  SIGNATURE PRACTICE', M, 104);
+
+      ctx.fillStyle = '#1b1d22';
+      ctx.font = Core.fontStr(46, 'Gowun Batang', 700);
+      ctx.fillText('싸인 연습지', M, 160);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#4a463d';
+      ctx.font = Core.fontStr(26, 'Gowun Batang', 700);
+      ctx.fillText(text, W - M, 148);
+      ctx.fillStyle = gray;
+      ctx.font = Core.fontStr(19, 'Montserrat', 400);
+      ctx.fillText(sel.name + '  ·  A4 8컷', W - M, 176);
+
+      ctx.strokeStyle = '#d9d2c4';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(M, 202);
+      ctx.lineTo(W - M, 202);
+      ctx.stroke();
+
+      /* 8칸 — 옅은 가이드 */
+      const marks = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+      for (let i = 0; i < cols * rows; i++) {
+        const col = i % cols, row = Math.floor(i / cols);
+        const x = M + col * cellW + pad;
+        const y = top + row * cellH + 26;
+
+        ctx.globalAlpha = 0.14;
+        C.paintOps(ctx, r.ops, r.vb, innerW, innerH, { ox: x, oy: y });
+        ctx.globalAlpha = 1;
+
+        // 따라 긋는 밑줄 (점선)
+        ctx.save();
+        ctx.strokeStyle = '#cfc7b6';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 7]);
+        ctx.beginPath();
+        ctx.moveTo(x + 6, y + innerH * 0.86);
+        ctx.lineTo(x + innerW - 6, y + innerH * 0.86);
+        ctx.stroke();
+        ctx.restore();
+
+        // 번호 · 이름표
+        ctx.fillStyle = '#bdb5a4';
+        ctx.font = Core.fontStr(19, 'Gowun Batang', 400);
+        ctx.textAlign = 'left';
+        ctx.fillText(marks[i], x + 2, y - 20);
+
+        ctx.fillStyle = gray;
+        ctx.font = Core.fontStr(17, 'Gowun Batang', 400);
+        ctx.fillText(text + '  ·  ' + sel.name, x + 2, y + innerH + 42);
+
+        // 칸 구분선
+        if (row < rows - 1) {
+          ctx.strokeStyle = '#f0ebe1';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(M + 6, top + (row + 1) * cellH - 8);
+          ctx.lineTo(W - M - 6, top + (row + 1) * cellH - 8);
+          ctx.stroke();
+        }
+      }
+
+      /* 꼬리말 */
+      ctx.strokeStyle = '#d9d2c4';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(M, 1692);
+      ctx.lineTo(W - M, 1692);
+      ctx.stroke();
+      ctx.fillStyle = gray;
+      ctx.font = Core.fontStr(19, 'Gowun Batang', 400);
+      ctx.textAlign = 'left';
+      ctx.fillText('옅은 가이드 위를 볼펜으로 천천히 따라 써 보세요.  한 칸에 두세 번씩, 손이 기억할 때까지.', M, 1724);
+      ctx.textAlign = 'right';
+      ctx.font = Core.fontStr(16, 'Montserrat', 400);
+      ctx.fillStyle = '#b9b2a3';
+      ctx.fillText('initiallab', W - M, 1724);
+    });
+
+    C.downloadCanvas(canvas, `이니셜랩-연습지-${slug(text)}-${sel.id}.png`);
+    toast('A4 연습지를 저장했습니다 — 프린트해서 따라 써 보세요');
   }
 
   function saveSign() {
@@ -675,6 +786,7 @@
   function restore() {
     const st = C.loadState();
     if (st.sig) Object.assign(state.sig, st.sig);
+    state.sig.style = Signa.resolve(state.sig.style).id;
     if (st.sym) Object.assign(state.sym, st.sym);
     if (st.stamp) Object.assign(state.stamp, st.stamp);
     if (st.tab) state.tab = st.tab;
@@ -704,6 +816,7 @@
     $('#practiceBtn').addEventListener('click', openPractice);
     $('#sigPngTrans').addEventListener('click', () => exportSig('transparent'));
     $('#sigPngWhite').addEventListener('click', () => exportSig('white'));
+    $('#sheetBtn').addEventListener('click', exportPracticeSheet);
     $('#sigSave').addEventListener('click', saveSign);
 
     // 심볼

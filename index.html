@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이니셜랩 — 나만의 싸인·심볼·전자도장</title>
 <meta name="theme-color" content="#070d18">
-<meta name="description" content="이름만 넣으면 손으로 그은 8가지 싸인, 8가지 브랜드 로고, 동물·상징 실루엣에 이름이 새겨진 8가지 퓨전 도장이 0.1초에. 따라 그리기 연습과 투명 PNG·SVG 저장까지.">
+<meta name="description" content="이름만 넣으면 손으로 그은 8가지 싸인, 8가지 브랜드 로고, 실루엣·캘리그라피 8가지 도장이 0.1초에. A4 연습지 인쇄, 따라 그리기, 투명 PNG·SVG 저장까지.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Single+Day&family=Song+Myung&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Do+Hyeon&family=East+Sea+Dokdo&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Single+Day&family=Song+Myung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -82,9 +82,10 @@
         <button class="btn primary span2" id="practiceBtn">따라 그리기 연습</button>
         <button class="btn" id="sigPngTrans">투명 PNG</button>
         <button class="btn" id="sigPngWhite">흰 배경 PNG</button>
+        <button class="btn span2" id="sheetBtn">🖨️ 연습지 PNG (A4)</button>
         <button class="btn gold span2" id="sigSave">보관함에 저장</button>
       </div>
-      <p class="foot-note">PNG는 2000×680 고해상도 · 서명란·계약서에 바로 붙여넣기 좋습니다.</p>
+      <p class="foot-note">PNG는 2000×680 고해상도 · 서명란·계약서에 바로 붙여넣기 좋습니다. 연습지는 A4 비율 8칸으로 프린트해 볼펜으로 따라 쓰세요.</p>
     </section>
 
     <!-- ================= 심볼 · 로고 ================= -->
@@ -150,7 +151,7 @@
     <section class="panel" id="panel-stamp">
       <div class="hero">
         <h2>모양이 곧 도장,<br><span class="gold-text">이름이 새겨지다</span></h2>
-        <p>악어·호랑이·부엉이부터 산·나뭇잎·방패·한옥까지 8가지 실루엣에 이름이 꽉 차게.</p>
+        <p>악어·호랑이·산·방패 실루엣 4종, 손그림 하트·구름 낙관 캘리 4종 — 이름이 도장이 됩니다.</p>
       </div>
 
       <div class="field">
@@ -169,7 +170,7 @@
       <div class="section-head"><h3>새기는 방식</h3><span id="stModeLabel">음각</span></div>
       <div class="chips" id="stModes"></div>
 
-      <div class="section-head"><h3>실루엣 8종</h3><span>동물 4 · 상징 4</span></div>
+      <div class="section-head"><h3>도장 8종</h3><span>실루엣 4 · 캘리 4</span></div>
       <div class="grid style-grid stamp-grid" id="stGrid"></div>
 
       <div class="section-head"><h3>인주 색</h3></div>

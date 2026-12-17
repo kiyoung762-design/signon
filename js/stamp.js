@@ -62,46 +62,6 @@ window.Stamp = (function () {
       seal: [0, 0, 0]
     },
     {
-      id: 'owl', name: '부엉이', tag: '동물 · 부엉이', icon: '🦉',
-      body: [
-        'M500,168 C596,168 668,244 690,344 C714,452 694,566 644,640 C602,702 552,726 500,726 C448,726 398,702 356,640 C306,566 286,452 310,344 C332,244 404,168 500,168 Z',
-        'M322,252 C290,206 296,158 330,150 C364,142 392,178 402,222 Z',
-        'M678,252 C710,206 704,158 670,150 C636,142 608,178 598,222 Z'
-      ],
-      cuts: [
-        { d: 'M376,336 a52,48 0 1 0 0.1,0' },
-        { d: 'M624,336 a52,48 0 1 0 0.1,0' },
-        { d: 'M500,388 L524,424 L476,424 Z' },
-        { d: 'M330,470 C312,516 312,560 328,596', lw: 11 },
-        { d: 'M670,470 C688,516 688,560 672,596', lw: 11 }
-      ],
-      dots: [{ c: [376, 336, 15] }, { c: [624, 336, 15] }],
-      text: { box: [340, 470, 660, 700], rows: 2 },
-      seal: [0, 0, 0]
-    },
-    {
-      id: 'cat', name: '고양이', tag: '동물 · 고양이', icon: '🐱',
-      body: [
-        'M500,250 C604,250 674,332 680,428 C686,520 656,604 602,652 C564,684 530,700 500,700 C470,700 436,684 398,652 C344,604 314,520 320,428 C326,332 396,250 500,250 Z',
-        'M330,346 L284,198 L420,262 Z',
-        'M670,346 L716,198 L580,262 Z'
-      ],
-      cuts: [
-        { d: 'M420,382 C442,364 480,364 498,382 C480,398 442,398 420,382 Z' },
-        { d: 'M502,382 C520,364 558,364 580,382 C558,398 520,398 502,382 Z' },
-        { d: 'M500,436 L520,460 L480,460 Z' },
-        { d: 'M500,460 C500,474 486,482 470,480' },
-        { d: 'M500,460 C500,474 514,482 530,480' },
-        { d: 'M384,470 L300,452', lw: 10 },
-        { d: 'M384,492 L296,492', lw: 10 },
-        { d: 'M616,470 L700,452', lw: 10 },
-        { d: 'M616,492 L704,492', lw: 10 }
-      ],
-      dots: [{ c: [446, 382, 8] }, { c: [554, 382, 8] }],
-      text: { box: [344, 498, 656, 700], rows: 2 },
-      seal: [0, 0, 0]
-    },
-    {
       id: 'mountain', name: '산과 구름', tag: '상징 · 산 · 구름', icon: '⛰️',
       body: [
         'M30,822 L244,442 C258,416 276,414 290,438 L362,566 L470,286 C484,256 504,254 518,284 L626,506 L686,424 C700,400 718,400 732,422 L970,822 Z'
@@ -111,23 +71,6 @@ window.Stamp = (function () {
       ],
       dots: [],
       text: { box: [306, 646, 694, 812], rows: 2 },
-      seal: [0, 0, 0]
-    },
-    {
-      id: 'leaf', name: '나뭇잎', tag: '상징 · 잎 · 매화 가지', icon: '🍃',
-      body: [
-        'M500,104 C612,196 692,318 692,470 C692,634 600,784 500,876 C400,784 308,634 308,470 C308,318 388,196 500,104 Z'
-      ],
-      cuts: [
-        { d: 'M500,146 L500,286', lw: 11 },
-        { d: 'M500,742 L500,858', lw: 11 },
-        { d: 'M500,318 C472,336 444,344 414,348', lw: 8 },
-        { d: 'M500,318 C528,336 556,344 586,348', lw: 8 },
-        { d: 'M500,712 C474,728 448,734 420,738', lw: 8 },
-        { d: 'M500,712 C526,728 552,734 580,738', lw: 8 }
-      ],
-      dots: [],
-      text: { box: [352, 344, 648, 700], rows: 2 },
       seal: [0, 0, 0]
     },
     {
@@ -147,19 +90,28 @@ window.Stamp = (function () {
       seal: [0, 0, 0]
     },
     {
-      id: 'hanok', name: '한옥 지붕', tag: '상징 · 한옥 · 처마', icon: '🏯',
-      body: [
-        'M44,436 C172,380 322,340 500,330 C678,340 828,380 956,436 C904,480 798,508 686,518 C614,524 556,528 500,528 C444,528 386,524 314,518 C202,508 96,480 44,436 Z',
-        'M240,528 L760,528 L760,872 L240,872 Z'
-      ],
-      cuts: [
-        { d: 'M240,566 L760,566', lw: 13 },
-        { d: 'M124,420 C242,374 352,348 500,342 C648,348 758,374 876,420', lw: 9 },
-        { d: 'M456,792 L544,792 L544,872 L456,872 Z' }
-      ],
-      dots: [],
-      text: { box: [306, 548, 694, 748], rows: 2 },
-      seal: [0, 0, 0]
+      id: 'cali', name: '2단 캘리', tag: '캘리그라피 · 정사각', icon: '✍️', kind: 'cali',
+      frame: 'square', frameBox: [150, 150, 850, 850], frameW: 10,
+      box: [196, 186, 804, 812], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.12,
+      point: 'heart', pointAt: [792, 796, 40]
+    },
+    {
+      id: 'heart', name: '손그림 하트', tag: '캘리 · 하트 프레임', icon: '💗', kind: 'cali',
+      frame: 'heart', frameBox: [120, 190, 880, 880], frameW: 9,
+      box: [316, 356, 684, 668], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.22,
+      point: 'sparkle', pointAt: [874, 286, 38]
+    },
+    {
+      id: 'cloud', name: '구름 낙관', tag: '캘리 · 구름 테두리', icon: '☁️', kind: 'cali',
+      frame: 'cloud', frameBox: [130, 160, 870, 836], frameW: 9,
+      box: [300, 330, 700, 700], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.16,
+      point: 'clover', pointAt: [500, 762, 44]
+    },
+    {
+      id: 'diamond', name: '마름모 캘리', tag: '캘리 · 마름모 테두리', icon: '🔶', kind: 'cali',
+      frame: 'diamond', frameBox: [110, 110, 890, 890], frameW: 9,
+      box: [340, 372, 660, 636], rows: 2, font: 'East Sea Dokdo', sizeBoost: 1.06,
+      point: 'sparkle', pointAt: [500, 838, 34]
     }
   ];
 
@@ -167,6 +119,137 @@ window.Stamp = (function () {
     { id: 'knock', name: '음각 실루엣', tag: '실루엣을 채우고 글자를 파냄' },
     { id: 'line', name: '양각 라인', tag: '윤곽선 + 글자 채움' }
   ];
+
+
+  /* ---------- 캘리 스탬프 도구: 손그림 선, 테두리, 포인트 ---------- */
+  const Pen = window.Pen;
+
+  function wobble(pts, amp, seed) {
+    const out = Pen.resample(pts, 5);
+    return out.map((p, i) => [
+      p[0] + Math.sin(i * 0.61 + seed) * amp,
+      p[1] + Math.cos(i * 0.83 + seed * 1.7) * amp
+    ]);
+  }
+
+  function penLine(pts, w, color, o) {
+    o = o || {};
+    const d = Pen.ribbonOf(wobble(pts, o.amp == null ? 2.4 : o.amp, o.seed || 0), {
+      w, tin: 0.5, tout: 0.3, inSpan: 0.06, outSpan: 0.1, press: 0.08
+    });
+    return d ? C.pathOp(d, { fill: color, alpha: o.alpha == null ? 1 : o.alpha }) : null;
+  }
+
+  function squarePath(b) {
+    const [x0, y0, x1, y1] = b;
+    return [
+      [x0 + 26, y0 - 2], [x1 - 54, y0 - 7], [x1 + 1, y0 + 30],
+      [x1 + 5, y1 - 54], [x1 - 30, y1 + 2], [x0 + 58, y1 + 6],
+      [x0 - 3, y1 - 26], [x0 - 6, y0 + 52], [x0 + 30, y0 + 3]
+    ];
+  }
+
+  function heartPath(b) {
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    const s = (b[2] - b[0]) / 32;
+    const pts = [];
+    for (let i = 0; i <= 140; i++) {
+      const t = (i / 140) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      pts.push([cx + x * s, cy - (y - 1.2) * s * 1.06]);
+    }
+    return pts;
+  }
+
+  function cloudPath(b) {
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    const R = Math.min(b[2] - b[0], b[3] - b[1]) / 2;
+    const pts = [];
+    for (let i = 0; i <= 200; i++) {
+      const a = (i / 200) * Math.PI * 2;
+      const r = R * (1 + 0.062 * Math.cos(8 * a));
+      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.94]);
+    }
+    return pts;
+  }
+
+  function diamondPath(b) {
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    const R = Math.min(b[2] - b[0], b[3] - b[1]) / 2;
+    const c = [[cx, cy - R], [cx + R, cy], [cx, cy + R], [cx - R, cy]];
+    const pts = [];
+    for (let i = 0; i < 4; i++) {
+      const a = c[i], d = c[(i + 1) % 4];
+      pts.push(a);
+      const mx = (a[0] + d[0]) / 2, my = (a[1] + d[1]) / 2;
+      const ox = (mx - cx) * 0.05, oy = (my - cy) * 0.05;
+      pts.push([mx + ox, my + oy]);
+    }
+    pts.push(c[0]);
+    return pts;
+  }
+
+  function frameOf(kind, box) {
+    if (kind === 'heart') return heartPath(box);
+    if (kind === 'cloud') return cloudPath(box);
+    if (kind === 'diamond') return diamondPath(box);
+    return squarePath(box);
+  }
+
+  /* 작은 포인트 — 하트 · 네잎클로버 · 반짝이 */
+  function pointOps(kind, at, ink) {
+    const cx = at[0], cy = at[1], s = at[2];
+    const ops = [];
+    if (kind === 'heart') {
+      const pts = [];
+      for (let i = 0; i <= 60; i++) {
+        const t = (i / 60) * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        pts.push([cx + (x * s) / 34, cy - (y * s) / 34]);
+      }
+      ops.push(C.pathOp(pts.map((p, i) => `${i ? 'L' : 'M'}${N(p[0])},${N(p[1])}`).join('') + 'Z', { fill: ink }));
+    } else if (kind === 'sparkle') {
+      const k = s * 0.17;
+      const d = `M${N(cx)},${N(cy - s)} L${N(cx + k)},${N(cy - k)} L${N(cx + s)},${N(cy)} `
+        + `L${N(cx + k)},${N(cy + k)} L${N(cx)},${N(cy + s)} L${N(cx - k)},${N(cy + k)} `
+        + `L${N(cx - s)},${N(cy)} L${N(cx - k)},${N(cy - k)} Z`;
+      ops.push(C.pathOp(d, { fill: ink }));
+    } else if (kind === 'clover') {
+      const r = s * 0.36;
+      [[-0.62, -0.62], [0.62, -0.62], [-0.62, 0.62], [0.62, 0.62]].forEach(([dx, dy]) => {
+        ops.push(C.circleOp(cx + dx * s, cy + dy * s, r, { fill: ink }));
+      });
+      ops.push(C.pathOp(`M${N(cx)},${N(cy)} L${N(cx + s * 0.5)},${N(cy + s * 0.95)}`, { stroke: ink, lw: s * 0.16 }));
+    }
+    return ops;
+  }
+
+  /* ---------- 캘리 스탬프 빌드 ---------- */
+  function buildCali(d, o, color) {
+    const ink = color.ink;
+    const name = (o.name || '').trim();
+    const ops = [];
+    if (d.frame) {
+      const p = penLine(frameOf(d.frame, d.frameBox), d.frameW || 9, ink, { amp: 2.2, seed: 3.4 });
+      if (p) ops.push(p);
+    }
+    if (name) {
+      const texts = layoutText(name, d.box, d.rows || 2, d.font || 'East Sea Dokdo', 400);
+      texts.forEach((t, i) => {
+        t.size *= d.sizeBoost || 1;
+        const tilt = [-2.2, 1.6, -1.1][i % 3];
+        ops.push(C.textOp(t.str, {
+          x: t.x, y: t.y, size: t.size, family: t.family, weight: t.weight,
+          fill: ink, anchor: 'c', spacing: -t.size * 0.02,
+          rot: [t.x, t.y - t.size * 0.32, tilt]
+        }));
+      });
+    }
+    if (d.point) pointOps(d.point, d.pointAt, ink).forEach((op) => ops.push(op));
+    return { ops, vb: [1000, 1000], design: d, color, mode: 'cali' };
+  }
 
   /* ---------- 글자 배치 ---------- */
   function rowsOf(chars, rows) {
@@ -204,6 +287,7 @@ window.Stamp = (function () {
     o = o || {};
     const d = DESIGNS.find((x) => x.id === o.design) || DESIGNS[0];
     const color = o.color || COLORS[0];
+    if (d.kind === 'cali') return buildCali(d, o, color);
     const vb = [1000, 1000];
     const name = (o.name || '').trim();
     const mono = (o.mono || '').trim();

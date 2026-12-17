@@ -2,12 +2,12 @@
 window.Core = (function () {
   'use strict';
 
-  const FONT_URL = 'https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Single+Day&family=Song+Myung&display=swap';
+  const FONT_URL = 'https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Do+Hyeon&family=East+Sea+Dokdo&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Single+Day&family=Song+Myung&display=swap';
 
   const FONT_SPECS = [
     ['Allura', 400], ['Caveat', 400], ['Caveat', 500], ['Caveat', 600], ['Cinzel', 400], ['Cinzel', 600], ['Cinzel', 700],
     ['Cormorant Garamond', 500], ['Cormorant Garamond', 600], ['Cormorant Garamond', 600, 1],
-    ['Do Hyeon', 400], ['Gaegu', 400], ['Gaegu', 700],
+    ['Do Hyeon', 400], ['East Sea Dokdo', 400], ['Gaegu', 400], ['Gaegu', 700],
     ['Gowun Batang', 400], ['Gowun Batang', 700],
     ['Great Vibes', 400], ['Montserrat', 300], ['Montserrat', 400], ['Montserrat', 500], ['Montserrat', 600],
     ['Nanum Brush Script', 400], ['Nanum Myeongjo', 400], ['Nanum Myeongjo', 700], ['Nanum Myeongjo', 800],
