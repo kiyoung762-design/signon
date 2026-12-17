@@ -433,11 +433,11 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 2px s
 }
 .compare-card header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .compare-card header strong { font-family: 'Gowun Batang', serif; font-size: 15px; }
-.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
 .compare-grid figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-.cmp-img { border-radius: 12px; overflow: hidden; background: var(--paper); display: flex; align-items: center; justify-content: center; min-height: 120px; }
+.cmp-img { border-radius: 12px; overflow: hidden; background: var(--paper); display: flex; align-items: center; justify-content: center; height: 150px; }
 .cmp-img.ink-paper { background: #fbf7ef; }
-.cmp-img img { width: 100%; height: auto; display: block; }
+.cmp-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .compare-grid figcaption { display: flex; flex-direction: column; gap: 2px; }
 .compare-grid figcaption b { font-size: 12px; }
 .compare-grid figcaption span { font-size: 10px; color: var(--muted); }
