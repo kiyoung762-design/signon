@@ -9,7 +9,7 @@
     tab: 'sign',
     sig: { name: '김기영', en: 'GIYOUNG', style: 'clean', ink: 'ink' },
     sym: { mono: 'DE', name: '디딤에너지', sub: 'ENERGY & HVAC', template: 'ring', preset: 'navy', icon: 'none', scale: 100, lean: 0, track: 6, shape: 'square' },
-    stamp: { name: '김기영', sub: '', animal: 'auto', design: 'classic', color: 'red', texture: true },
+    stamp: { name: '김기영', design: 'tiger', color: 'red', mode: 'knock', texture: true },
     entries: [],
     compare: [],
     compareOn: false,
@@ -230,46 +230,36 @@
   }
 
   /* ---------- 도장 ---------- */
-  const animalIndex = (i) => {
-    if (state.stamp.animal !== 'auto') return Stamp.ANIMALS.findIndex((a) => a.id === state.stamp.animal);
-    let h = 0;
-    const s = (state.stamp.name || '이니셜랩');
-    for (let k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) % 997;
-    return (h + i) % Stamp.ANIMALS.length;
-  };
   const stampColor = () => Stamp.COLORS.find((c) => c.id === state.stamp.color) || Stamp.COLORS[0];
-  function stampOpts(designId, idx) {
-    const i = idx == null ? Math.max(0, Stamp.DESIGNS.findIndex((d) => d.id === state.stamp.design)) : idx;
+  function stampOpts(designId) {
     return {
       design: designId || state.stamp.design,
       name: state.stamp.name,
-      sub: state.stamp.sub,
       mono: '',
-      animal: Stamp.ANIMALS[animalIndex(i)].id,
       color: stampColor(),
+      mode: state.stamp.mode,
       texture: state.stamp.texture,
-      bleed: state.stamp.texture
+      textureStrength: 1
     };
   }
 
   function buildStampUI() {
-    $('#stAnimals').innerHTML =
-      `<button type="button" class="chip ${state.stamp.animal === 'auto' ? 'is-on' : ''}" data-v="auto">전체 · 랜덤</button>` +
-      Stamp.ANIMALS.map((a) => `<button type="button" class="chip ${a.id === state.stamp.animal ? 'is-on' : ''}" data-v="${a.id}"><span class="emo">${a.icon}</span>${a.name}</button>`).join('');
+    $('#stModes').innerHTML = Stamp.MODES.map((m) =>
+      `<button type="button" class="chip mode-chip ${m.id === state.stamp.mode ? 'is-on' : ''}" data-v="${m.id}">${m.name}</button>`).join('');
 
     $('#stColors').innerHTML = Stamp.COLORS.map((c) => `
       <button type="button" class="swatch ${c.id === state.stamp.color ? 'is-on' : ''}" data-v="${c.id}" title="${c.name}">
-        <i style="background:${c.grad ? `linear-gradient(135deg,${c.light},${c.dark})` : c.ink}"></i><em>${c.name}</em>
+        <i style="background:${c.ink}"></i><em>${c.name}</em>
       </button>`).join('');
 
     const grid = $('#stGrid');
     grid.innerHTML = '';
-    Stamp.DESIGNS.forEach((d, i) => {
+    Stamp.DESIGNS.forEach((d) => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'style-card stamp-card' + (d.id === state.stamp.design ? ' is-on' : '');
       card.innerHTML = `<span class="card-canvas stamp-canvas"><canvas></canvas></span>
-        <span class="card-label"><b>${d.name}</b><em class="st-animal"></em></span>`;
+        <span class="card-label"><b>${d.name}</b><em>${d.tag}</em></span>`;
       card.addEventListener('click', () => {
         state.stamp.design = d.id;
         updateStamp();
@@ -279,64 +269,50 @@
     });
   }
 
+  function paintStampOps(canvas, opts) {
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.max(1, Math.round((rect.width || 160) * dpr));
+    const H = Math.max(1, Math.round((rect.height || 160) * dpr));
+    if (canvas.width !== W) canvas.width = W;
+    if (canvas.height !== H) canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const r = Stamp.build(opts);
+    C.paintOps(ctx, r.ops, r.vb, W, H);
+  }
+
   let stampJob = 0;
   function updateStamp() {
     const job = ++stampJob;
     const cards = $$('#stGrid .style-card');
     cards.forEach((card, i) => {
       const d = Stamp.DESIGNS[i];
-      const cv = $('canvas', card);
-      const paintStampCard = () => {
-        if (job !== stampJob) return;
-        const rect = cv.getBoundingClientRect();
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        const W = Math.max(1, Math.round((rect.width || 150) * dpr));
-        const H = Math.max(1, Math.round((rect.height || 150) * dpr));
-        if (cv.width !== W) cv.width = W;
-        if (cv.height !== H) cv.height = H;
-        const ctx = cv.getContext('2d');
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-        Stamp.render(ctx, W, H, stampOpts(d.id, i));
-      };
-      requestAnimationFrame(paintStampCard);
       card.classList.toggle('is-on', d.id === state.stamp.design);
-      const ai = animalIndex(i);
-      $('.st-animal', card).textContent = Stamp.ANIMALS[ai].icon + ' ' + Stamp.ANIMALS[ai].name;
+      const cv = $('canvas', card);
+      requestAnimationFrame(() => {
+        if (job !== stampJob) return;
+        paintStampOps(cv, stampOpts(d.id));
+      });
     });
-
-    const paper = $('#stPaper');
-    const isWide = state.stamp.design === 'sign';
-    paper.classList.toggle('wide', isWide);
     const main = $('#stMain');
     requestAnimationFrame(() => {
       if (job !== stampJob) return;
-      const rect = main.getBoundingClientRect();
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const W = Math.max(1, Math.round((rect.width || 320) * dpr));
-      const H = Math.max(1, Math.round((rect.height || 320) * dpr));
-      if (main.width !== W) main.width = W;
-      if (main.height !== H) main.height = H;
-      const ctx = main.getContext('2d');
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      Stamp.render(ctx, W, H, stampOpts());
+      paintStampOps(main, stampOpts());
     });
-
     const d = Stamp.DESIGNS.find((x) => x.id === state.stamp.design) || Stamp.DESIGNS[0];
-    $('#stDesignName').textContent = d.name;
-    $$('#stAnimals .chip').forEach((c) => c.classList.toggle('is-on', c.dataset.v === state.stamp.animal));
+    $('#stDesignName').textContent = d.name + ' · ' + d.tag;
     $$('#stColors .swatch').forEach((c) => c.classList.toggle('is-on', c.dataset.v === state.stamp.color));
+    $$('#stModes .chip').forEach((c) => c.classList.toggle('is-on', c.dataset.v === state.stamp.mode));
     $('#stTexture').checked = state.stamp.texture;
-    $('#stAnimalLabel').textContent = state.stamp.animal === 'auto' ? '8종 자동 배치' : (Stamp.ANIMALS.find((a) => a.id === state.stamp.animal) || {}).name;
   }
 
-  function stampCanvasAt(scale) {
-    const d = Stamp.DESIGNS.find((x) => x.id === state.stamp.design) || Stamp.DESIGNS[0];
-    const W = d.vb[0] === 1400 ? 1400 : 1024;
-    const H = d.vb[0] === 1400 ? 620 : 1024;
-    const canvas = C.makeCanvas(W, H, (ctx) => Stamp.render(ctx, W, H, stampOpts()));
-    return canvas;
+  function stampCanvasAt() {
+    const o = stampOpts();
+    const r = Stamp.build(o);
+    return C.makeCanvas(1024, 1024, (ctx) => C.paintOps(ctx, r.ops, r.vb, 1024, 1024));
   }
 
   function exportStamp() {
@@ -348,7 +324,10 @@
 
   function saveStamp() {
     if (!state.stamp.name.trim()) { toast('이름이나 상호를 먼저 입력해 주세요'); return; }
-    const canvas = stampCanvasAt();
+    const canvas = C.makeCanvas(900, 900, (ctx) => {
+      const r = Stamp.build(stampOpts());
+      C.paintOps(ctx, r.ops, r.vb, 900, 900);
+    });
     const d = Stamp.DESIGNS.find((x) => x.id === state.stamp.design) || Stamp.DESIGNS[0];
     addEntry({
       type: 'stamp',
@@ -460,12 +439,12 @@
       C.paintOps(ctx, r.ops, r.vb, W, H, { bg: r.preset.paper });
     } else if (it.type === 'stamp') {
       const p = it.payload;
-      Stamp.render(ctx, W, H, {
-        design: p.design, name: p.name, sub: p.sub,
-        animal: p.animal === 'auto' ? Stamp.ANIMALS[0].id : p.animal,
+      const r = Stamp.build({
+        design: p.design, name: p.name, mono: p.mono || '',
         color: Stamp.COLORS.find((c) => c.id === p.color) || Stamp.COLORS[0],
-        texture: p.texture, bleed: p.texture
+        mode: p.mode || 'knock', texture: false
       });
+      C.paintOps(ctx, r.ops, r.vb, W, H);
     } else if (it.type === 'draw') {
       const img = new Image();
       img.onload = () => {
@@ -480,7 +459,13 @@
     if (!detailItem) return;
     const it = detailItem;
     if (it.type === 'stamp') {
-      const canvas = C.makeCanvas(1024, 1024, (ctx) => paintPayload(ctx, 1024, 1024, it));
+      const p = it.payload;
+      const r = Stamp.build({
+        design: p.design, name: p.name, mono: p.mono || '',
+        color: Stamp.COLORS.find((c) => c.id === p.color) || Stamp.COLORS[0],
+        mode: p.mode || 'knock', texture: false
+      });
+      const canvas = C.makeCanvas(1024, 1024, (ctx) => C.paintOps(ctx, r.ops, r.vb, 1024, 1024));
       C.downloadCanvas(canvas, `이니셜랩-도장-${slug(it.title)}.png`);
       toast('투명 PNG로 저장했습니다');
       return;
@@ -759,18 +744,16 @@
     $('#symSave').addEventListener('click', saveSym);
 
     // 도장
-    const stName = $('#stName'), stSub = $('#stSub');
+    const stName = $('#stName');
     stName.value = state.stamp.name;
-    stSub.value = state.stamp.sub;
     const onStamp = debounce(() => {
       state.stamp.name = stName.value;
-      state.stamp.sub = stSub.value;
       updateStamp(); persist();
     }, 90);
-    [stName, stSub].forEach((el) => el.addEventListener('input', onStamp));
-    $('#stAnimals').addEventListener('click', (e) => {
+    stName.addEventListener('input', onStamp);
+    $('#stModes').addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;
-      state.stamp.animal = b.dataset.v; updateStamp(); persist();
+      state.stamp.mode = b.dataset.v; updateStamp(); persist();
     });
     $('#stColors').addEventListener('click', (e) => {
       const b = e.target.closest('.swatch'); if (!b) return;

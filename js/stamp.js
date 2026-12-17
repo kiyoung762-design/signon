@@ -1,41 +1,292 @@
-/* 싸인ON · stamp.js — 8가지 퓨전 전자도장 (동물·상징 벡터 + 인주 질감) */
+/* 이니셜랩 · stamp.js (v2) — 실루엣 퓨전 도장
+   도장의 '테두리'가 아니라, 동물·상징의 몸통 자체가 도장이 된다.
+   그 실루엣을 인주로 꽉 채우고, 이름 글자와 눈·이빨·무늬를 파내어(음각) 새긴다.
+   → 레이저 각인·투명 PNG에서도 외곽 실루엣과 글자가 또렷하게 분리된다. */
 window.Stamp = (function () {
   'use strict';
   const C = window.Core;
 
   const COLORS = [
-    { id: 'red', name: '전통 인주', ink: '#b3271f', light: '#c93a2c', dark: '#8f1c16' },
-    { id: 'vermilion', name: '버밀리온', ink: '#dd4f2c', light: '#ec6b43', dark: '#bd3a1d' },
-    { id: 'navy', name: '딥 네이비', ink: '#152740', light: '#22real', dark: '#0d1b2e' },
-    { id: 'gold', name: '로열 골드', ink: '#a9832f', light: '#d6b25a', dark: '#8a6820', grad: true },
-    { id: 'black', name: '블랙', ink: '#191a1c', light: '#2c2f33', dark: '#0c0d0e' }
-  ];
-  COLORS[2].light = '#22374f';
-
-  const ANIMALS = [
-    { id: 'gator', name: '악어', icon: '🐊' },
-    { id: 'tiger', name: '호랑이', icon: '🐯' },
-    { id: 'eagle', name: '독수리', icon: '🦅' },
-    { id: 'dragon', name: '용', icon: '🐉' },
-    { id: 'owl', name: '부엉이', icon: '🦉' },
-    { id: 'cat', name: '고양이', icon: '🐱' },
-    { id: 'fox', name: '여우', icon: '🦊' },
-    { id: 'crown', name: '왕관', icon: '👑' }
-  ];
-
-  const DESIGNS = [
-    { id: 'classic', name: '클래식 원형 인감', tag: '정통 인감', vb: [1000, 1000] },
-    { id: 'double', name: '모던 이중 원형', tag: '한글+이니셜', vb: [1000, 1000] },
-    { id: 'oval', name: '캘리 타원 낙관', tag: '수제도장', vb: [1000, 1000] },
-    { id: 'reverse', name: '음각 전각 낙관', tag: '음각', vb: [1000, 1000] },
-    { id: 'square', name: '사각 직인', tag: '법인·상호', vb: [1000, 1000] },
-    { id: 'minimal', name: '골드 라인 스탬프', tag: '미니멀', vb: [1000, 1000] },
-    { id: 'hex', name: '육각 크래프트', tag: '크래프트', vb: [1000, 1000] },
-    { id: 'sign', name: '서명 + 낙관', tag: '사인 결합', vb: [1400, 620] }
+    { id: 'red', name: '전통 인주', ink: '#b3271f', light: '#d1402f', dark: '#8f1c16' },
+    { id: 'vermilion', name: '버밀리온', ink: '#d94e2b', light: '#ef7048', dark: '#b53a1c' },
+    { id: 'navy', name: '딥 네이비', ink: '#16283f', light: '#28425f', dark: '#0c1725' },
+    { id: 'gold', name: '로열 골드', ink: '#a9832f', light: '#d9b768', dark: '#7d5f1c' },
+    { id: 'black', name: '먹', ink: '#1a1b1d', light: '#33363a', dark: '#0a0b0c' }
   ];
 
   const isKo = (s) => /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(s || '');
   const N = (v) => Math.round(v * 10) / 10;
+
+  /* =========================================================
+     8가지 실루엣 — body(면), cuts(파낼 선·면), text(글자 자리)
+     ========================================================= */
+  const DESIGNS = [
+    {
+      id: 'gator', name: '악어', tag: '동물 · 악어 머리', icon: '🐊',
+      body: [
+        'M46,470 C120,444 214,436 322,434 C392,432 446,410 486,390 C518,374 556,380 574,404 C610,392 652,398 682,424 C742,472 766,548 754,618 C744,676 704,712 660,706 C628,702 606,682 584,656 C526,590 440,540 336,518 C232,496 132,486 46,470 Z',
+        'M150,676 C242,626 344,592 436,584 C508,578 566,592 600,620 C634,648 630,692 592,706 C548,722 470,708 392,690 C306,670 210,694 150,676 Z'
+      ],
+      cuts: [
+        { d: 'M232,536 C322,556 420,580 512,620', lw: 14 },
+        { d: 'M262,558 C278,582 306,590 324,572 Z' },
+        { d: 'M342,578 C358,600 386,606 404,588 Z' },
+        { d: 'M424,600 C440,620 468,624 486,606 Z' },
+        { d: 'M290,442 C304,424 334,418 356,428 C370,436 368,456 352,464 C332,476 302,464 290,452 Z' }
+      ],
+      dots: [{ c: [326, 446, 11] }, { c: [92, 470, 9] }],
+      text: { box: [268, 438, 664, 528], rows: 1 },
+      seal: [548, 606, 84]
+    },
+    {
+      id: 'tiger', name: '호랑이', tag: '동물 · 호랑이 얼굴', icon: '🐯',
+      body: [
+        'M500,190 C642,190 722,292 728,402 C734,514 700,604 640,664 C596,708 548,728 500,728 C452,728 404,708 360,664 C300,604 266,514 272,402 C278,292 358,190 500,190 Z',
+        'M282,306 C238,232 250,168 302,162 C352,156 390,198 402,250 Z',
+        'M718,306 C762,232 750,168 698,162 C648,156 610,198 598,250 Z'
+      ],
+      cuts: [
+        { d: 'M420,372 C442,356 478,356 496,372 C478,388 442,388 420,372 Z' },
+        { d: 'M504,372 C522,356 558,356 580,372 C558,388 522,388 504,372 Z' },
+        { d: 'M500,430 L520,458 L480,458 Z' },
+        { d: 'M500,458 L500,478' },
+        { d: 'M296,452 C326,464 350,458 374,474', lw: 14 },
+        { d: 'M704,452 C674,464 650,458 626,474', lw: 14 },
+        { d: 'M320,536 C348,548 370,542 390,554', lw: 12 },
+        { d: 'M680,536 C652,548 630,542 610,554', lw: 12 },
+        { d: 'M414,296 C434,282 456,286 464,296', lw: 11 },
+        { d: 'M536,296 C544,286 566,282 586,296', lw: 11 }
+      ],
+      dots: [{ c: [446, 372, 8] }, { c: [554, 372, 8] }],
+      text: { box: [344, 486, 656, 700], rows: 2 },
+      seal: [0, 0, 0]
+    },
+    {
+      id: 'owl', name: '부엉이', tag: '동물 · 부엉이', icon: '🦉',
+      body: [
+        'M500,168 C596,168 668,244 690,344 C714,452 694,566 644,640 C602,702 552,726 500,726 C448,726 398,702 356,640 C306,566 286,452 310,344 C332,244 404,168 500,168 Z',
+        'M322,252 C290,206 296,158 330,150 C364,142 392,178 402,222 Z',
+        'M678,252 C710,206 704,158 670,150 C636,142 608,178 598,222 Z'
+      ],
+      cuts: [
+        { d: 'M376,336 a52,48 0 1 0 0.1,0' },
+        { d: 'M624,336 a52,48 0 1 0 0.1,0' },
+        { d: 'M500,388 L524,424 L476,424 Z' },
+        { d: 'M330,470 C312,516 312,560 328,596', lw: 11 },
+        { d: 'M670,470 C688,516 688,560 672,596', lw: 11 }
+      ],
+      dots: [{ c: [376, 336, 15] }, { c: [624, 336, 15] }],
+      text: { box: [340, 470, 660, 700], rows: 2 },
+      seal: [0, 0, 0]
+    },
+    {
+      id: 'cat', name: '고양이', tag: '동물 · 고양이', icon: '🐱',
+      body: [
+        'M500,250 C604,250 674,332 680,428 C686,520 656,604 602,652 C564,684 530,700 500,700 C470,700 436,684 398,652 C344,604 314,520 320,428 C326,332 396,250 500,250 Z',
+        'M330,346 L284,198 L420,262 Z',
+        'M670,346 L716,198 L580,262 Z'
+      ],
+      cuts: [
+        { d: 'M420,382 C442,364 480,364 498,382 C480,398 442,398 420,382 Z' },
+        { d: 'M502,382 C520,364 558,364 580,382 C558,398 520,398 502,382 Z' },
+        { d: 'M500,436 L520,460 L480,460 Z' },
+        { d: 'M500,460 C500,474 486,482 470,480' },
+        { d: 'M500,460 C500,474 514,482 530,480' },
+        { d: 'M384,470 L300,452', lw: 10 },
+        { d: 'M384,492 L296,492', lw: 10 },
+        { d: 'M616,470 L700,452', lw: 10 },
+        { d: 'M616,492 L704,492', lw: 10 }
+      ],
+      dots: [{ c: [446, 382, 8] }, { c: [554, 382, 8] }],
+      text: { box: [344, 498, 656, 700], rows: 2 },
+      seal: [0, 0, 0]
+    },
+    {
+      id: 'mountain', name: '산과 구름', tag: '상징 · 산 · 구름', icon: '⛰️',
+      body: [
+        'M30,822 L244,442 C258,416 276,414 290,438 L362,566 L470,286 C484,256 504,254 518,284 L626,506 L686,424 C700,400 718,400 732,422 L970,822 Z'
+      ],
+      cuts: [
+        { d: 'M52,604 C146,566 246,600 344,580 C452,558 546,594 644,574 C744,554 850,584 952,566 L952,626 C850,644 744,614 644,634 C546,654 452,618 344,640 C246,660 146,626 52,664 Z' }
+      ],
+      dots: [],
+      text: { box: [306, 646, 694, 812], rows: 2 },
+      seal: [0, 0, 0]
+    },
+    {
+      id: 'leaf', name: '나뭇잎', tag: '상징 · 잎 · 매화 가지', icon: '🍃',
+      body: [
+        'M500,104 C612,196 692,318 692,470 C692,634 600,784 500,876 C400,784 308,634 308,470 C308,318 388,196 500,104 Z'
+      ],
+      cuts: [
+        { d: 'M500,146 L500,286', lw: 11 },
+        { d: 'M500,742 L500,858', lw: 11 },
+        { d: 'M500,318 C472,336 444,344 414,348', lw: 8 },
+        { d: 'M500,318 C528,336 556,344 586,348', lw: 8 },
+        { d: 'M500,712 C474,728 448,734 420,738', lw: 8 },
+        { d: 'M500,712 C526,728 552,734 580,738', lw: 8 }
+      ],
+      dots: [],
+      text: { box: [352, 344, 648, 700], rows: 2 },
+      seal: [0, 0, 0]
+    },
+    {
+      id: 'shield', name: '방패와 왕관', tag: '상징 · 방패 · 왕관', icon: '🛡️',
+      body: [
+        'M206,318 L794,318 L794,566 C794,700 662,804 500,864 C338,804 206,700 206,566 Z',
+        'M256,318 L256,176 L352,254 L500,142 L648,254 L744,176 L744,318 Z'
+      ],
+      cuts: [
+        { d: 'M232,338 L768,338', lw: 15 },
+        { d: 'M500,214 L500,300', lw: 11 },
+        { d: 'M292,396 L292,506', lw: 9 },
+        { d: 'M708,396 L708,506', lw: 9 }
+      ],
+      dots: [],
+      text: { box: [308, 366, 692, 694], rows: 2 },
+      seal: [0, 0, 0]
+    },
+    {
+      id: 'hanok', name: '한옥 지붕', tag: '상징 · 한옥 · 처마', icon: '🏯',
+      body: [
+        'M44,436 C172,380 322,340 500,330 C678,340 828,380 956,436 C904,480 798,508 686,518 C614,524 556,528 500,528 C444,528 386,524 314,518 C202,508 96,480 44,436 Z',
+        'M240,528 L760,528 L760,872 L240,872 Z'
+      ],
+      cuts: [
+        { d: 'M240,566 L760,566', lw: 13 },
+        { d: 'M124,420 C242,374 352,348 500,342 C648,348 758,374 876,420', lw: 9 },
+        { d: 'M446,772 L554,772 L554,872 L446,872 Z' }
+      ],
+      dots: [],
+      text: { box: [306, 548, 694, 800], rows: 2 },
+      seal: [0, 0, 0]
+    }
+  ];
+
+  const MODES = [
+    { id: 'knock', name: '음각 실루엣', tag: '실루엣을 채우고 글자를 파냄' },
+    { id: 'line', name: '양각 라인', tag: '윤곽선 + 글자 채움' }
+  ];
+
+  /* ---------- 글자 배치 ---------- */
+  function rowsOf(chars, rows) {
+    const n = chars.length;
+    if (rows <= 1 || n <= 1) return [chars];
+    if (n === 2) return [[chars[0]], [chars[1]]];
+    if (n === 3 && rows >= 2) return [[chars[0], chars[1]], [chars[2]]];
+    if (n === 4 && rows >= 2) return [[chars[0], chars[1]], [chars[2], chars[3]]];
+    const per = Math.ceil(n / rows);
+    const out = [];
+    for (let i = 0; i < n; i += per) out.push(chars.slice(i, i + per));
+    return out;
+  }
+
+  function layoutText(str, box, rows, family, weight) {
+    const chars = [...str];
+    if (!chars.length) return [];
+    const groups = rowsOf(chars, rows);
+    const bw = box[2] - box[0], bh = box[3] - box[1];
+    const rowH = bh / groups.length;
+    const out = [];
+    groups.forEach((g, i) => {
+      const n = g.length;
+      const sizeW = (bw * 0.95) / (n * 1.03);
+      const sizeH = rowH * 0.94;
+      const size = Math.min(sizeW, sizeH);
+      const cy = box[1] + rowH * (i + 0.5);
+      out.push({ str: g.join(''), size, x: (box[0] + box[2]) / 2, y: cy + size * 0.34, n, family, weight });
+    });
+    return out;
+  }
+
+  /* ---------- 빌드 ---------- */
+  function build(o) {
+    o = o || {};
+    const d = DESIGNS.find((x) => x.id === o.design) || DESIGNS[0];
+    const color = o.color || COLORS[0];
+    const vb = [1000, 1000];
+    const name = (o.name || '').trim();
+    const mono = (o.mono || '').trim();
+    const str = mono || name;
+    const ko = isKo(str);
+    const mode = o.mode || 'knock';
+    const ink = color.ink;
+    const ops = [];
+
+    if (!str) {
+      // 이름이 없으면 실루엣만 보여 준다
+      d.body.forEach((p) => ops.push(C.pathOp(p, mode === 'knock' ? { fill: ink } : { stroke: ink, lw: 22 })));
+      return { ops, vb, design: d, color, mode };
+    }
+
+    const fam = ko ? 'Gowun Batang' : 'Cinzel';
+    const wt = ko ? 800 : 700;
+    const texts = layoutText(str, d.text.box, d.text.rows || 2, fam, wt);
+    const sealSize = d.seal && d.seal[2] ? d.seal[2] : Math.min(120, (d.text.box[3] - d.text.box[1]) * 0.26);
+
+    if (mode === 'knock') {
+      d.body.forEach((p) => ops.push(C.pathOp(p, { fill: ink })));
+      // 파낼 무늬
+      (d.cuts || []).forEach((cut) => {
+        if (cut.lw === 0) return;
+        if (cut.lw) ops.push(C.pathOp(cut.d, { stroke: '#000', lw: cut.lw, erase: true }));
+        else ops.push(C.pathOp(cut.d, { fill: '#000', erase: true }));
+      });
+      // 글자 파내기 — 살짝 도톰하게 파서 각인에서도 분리되게
+      texts.forEach((t) => {
+        ops.push(C.textOp(t.str, {
+          x: t.x, y: t.y, size: t.size, family: t.family, weight: t.weight,
+          fill: '#000', anchor: 'c', spacing: t.size * 0.06, erase: true
+        }));
+        ops.push(C.textOp(t.str, {
+          x: t.x, y: t.y, size: t.size, family: t.family, weight: t.weight,
+          fill: '#000', anchor: 'c', spacing: t.size * 0.06, erase: true,
+          strokeW: t.size * 0.055
+        }));
+      });
+      // 파낸 뒤 다시 찍는 점(눈동자 등)
+      (d.dots || []).forEach((dot) => ops.push(C.circleOp(dot.c[0], dot.c[1], dot.c[2], { fill: ink })));
+      // 印
+      if (sealSize > 30) {
+        const sx = d.seal[0], sy = d.seal[1];
+        ops.push(C.pathOp(
+          `M${N(sx)},${N(sy)}h${N(sealSize)}v${N(sealSize)}h${N(-sealSize)}Z`,
+          { stroke: '#000', lw: 7, erase: true }
+        ));
+        ops.push(C.textOp('印', {
+          x: sx + sealSize / 2, y: sy + sealSize * 0.78, size: sealSize * 0.78,
+          family: 'Song Myung', weight: 400, fill: '#000', anchor: 'c', erase: true
+        }));
+      }
+    } else {
+      // 양각: 윤곽선만 두르고 글자를 채운다
+      d.body.forEach((p) => ops.push(C.pathOp(p, { stroke: ink, lw: 26 })));
+      (d.cuts || []).forEach((cut) => {
+        if (cut.lw === 0) return;
+        if (cut.lw) ops.push(C.pathOp(cut.d, { stroke: ink, lw: cut.lw * 0.75, alpha: 0.9 }));
+        else ops.push(C.pathOp(cut.d, { stroke: ink, lw: 8, alpha: 0.7 }));
+      });
+      (d.dots || []).forEach((dot) => ops.push(C.circleOp(dot.c[0], dot.c[1], dot.c[2], { fill: ink })));
+      texts.forEach((t) => {
+        ops.push(C.textOp(t.str, {
+          x: t.x, y: t.y, size: t.size, family: t.family, weight: t.weight,
+          fill: ink, anchor: 'c', spacing: t.size * 0.06
+        }));
+      });
+      if (sealSize > 30) {
+        const sx = d.seal[0], sy = d.seal[1];
+        ops.push(C.pathOp(
+          `M${N(sx)},${N(sy)}h${N(sealSize)}v${N(sealSize)}h${N(-sealSize)}Z`,
+          { stroke: ink, lw: 5 }
+        ));
+        ops.push(C.textOp('印', {
+          x: sx + sealSize / 2, y: sy + sealSize * 0.78, size: sealSize * 0.78,
+          family: 'Song Myung', weight: 400, fill: ink, anchor: 'c'
+        }));
+      }
+    }
+    return { ops, vb, design: d, color, mode };
+  }
 
   /* ---------- 인주 질감 ---------- */
   let _fine = null, _blobs = null;
@@ -44,19 +295,19 @@ window.Stamp = (function () {
     c.width = c.height = size;
     const x = c.getContext('2d');
     for (let i = 0; i < count; i++) {
-      const r = rmin + Math.random() * (rmax - rmin);
+      const rr = rmin + Math.random() * (rmax - rmin);
       const a = amin + Math.random() * (amax - amin);
       x.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`;
       x.beginPath();
-      x.arc(Math.random() * size, Math.random() * size, r, 0, Math.PI * 2);
+      x.arc(Math.random() * size, Math.random() * size, rr, 0, Math.PI * 2);
       x.fill();
     }
     return c;
   }
   function textureLayer() {
     if (!_fine) {
-      _fine = noise(1024, 5200, 0.5, 2.3, 0.18, 0.8);
-      _blobs = noise(1024, 780, 4, 17, 0.12, 0.55);
+      _fine = noise(1024, 4200, 0.5, 2.1, 0.16, 0.7);
+      _blobs = noise(1024, 620, 5, 18, 0.1, 0.42);
     }
   }
   function applyTexture(c, W, H, strength) {
@@ -64,354 +315,25 @@ window.Stamp = (function () {
     c.save();
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.globalCompositeOperation = 'destination-out';
-    c.globalAlpha = (strength || 1) * 0.55;
+    c.globalAlpha = (strength || 1) * 0.42;
     c.drawImage(_fine, 0, 0, W, H);
-    c.globalAlpha = (strength || 1) * 0.34;
+    c.globalAlpha = (strength || 1) * 0.26;
     c.drawImage(_blobs, 0, 0, W, H);
     c.restore();
   }
 
-  /* ---------- 텍스트 ---------- */
-  function fitSize(c, str, family, weight, size, maxW, spacing) {
-    if (!str) return size;
-    c.font = `${weight} ${size}px "${family}", "Noto Serif KR", serif`;
-    let w = c.measureText(str).width + (spacing || 0) * Math.max(0, [...str].length - 1);
-    if (w > maxW && w > 0) size *= maxW / w;
-    return size;
-  }
-  function text(c, str, x, y, size, family, weight, color, align, spacing) {
-    if (!str) return;
-    c.font = `${weight} ${size}px "${family}", "Noto Serif KR", "Malgun Gothic", serif`;
-    c.fillStyle = color;
-    c.textAlign = align || 'center';
-    c.textBaseline = 'alphabetic';
-    if (spacing) {
-      const chars = [...str];
-      const widths = chars.map((ch) => c.measureText(ch).width);
-      const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
-      let cx = align === 'left' ? x : x - total / 2;
-      chars.forEach((ch, i) => { c.fillText(ch, cx, y); cx += widths[i] + spacing; });
-    } else {
-      c.fillText(str, x, y);
-    }
-  }
-  function sealChar(c, x, y, size, color) {
-    text(c, '印', x, y, size, 'Song Myung', 400, color, 'center', 0);
-  }
-
-  /* ---------- 동물·상징 (0~100 좌표, 라인 아트) ---------- */
-  function animal(c, id, cx, cy, size, color, lineMode) {
-    if (!id) return;
-    c.save();
-    c.translate(cx - size / 2, cy - size / 2);
-    c.scale(size / 100, size / 100);
-    c.strokeStyle = color;
-    c.fillStyle = color;
-    c.lineWidth = lineMode === false ? 0 : 4.4;
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-
-    const P = (d) => { c.beginPath(); c.stroke(new Path2D(d)); };
-    const F = (d) => { c.fill(new Path2D(d)); };
-
-    if (id === 'gator') {
-      P('M7,62C17,47 33,41 52,43L77,45C86,45 91,50 88,57L84,65C89,68 89,73 85,77C78,84 64,87 49,85C31,82 15,74 7,62Z');
-      P('M13,66C29,73 49,75 73,70');
-      c.lineWidth = 3.2;
-      for (let i = 0; i < 6; i++) {
-        const x = 22 + i * 8.2;
-        F(`M${N(x)},${N(68.5 + Math.sin(i) * 1.2)}l2.6,5.4l2.6,-5.4Z`);
-      }
-      F(`M${N(71)},${N(53)}m-3,0a3,2.6 0 1 0 6,0a3,2.6 0 1 0 -6,0`);
-      c.lineWidth = 4.4;
-      P('M22,45l3.6,-6.4l3.6,6.4M34,42l3.6,-6.4l3.6,6.4M46,41l3.6,-6.4l3.6,6.4');
-    } else if (id === 'tiger') {
-      P('M50,21C33,21 23,33 23,50C23,70 35,83 50,83C65,83 77,70 77,50C77,33 67,21 50,21Z');
-      P('M29,26L21,10L39,17M71,26L79,10L61,17');
-      P('M38,48c2.5,-3 7,-3 9.5,0M52.5,48c2.5,-3 7,-3 9.5,0');
-      F('M50,58l-5,4l5,3.6l5,-3.6Z');
-      P('M50,66v4M50,70c-3,3 -7,3 -9,1M50,70c3,3 7,3 9,1');
-      c.lineWidth = 3.4;
-      P('M31,58l-7,-3M31,63l-8,1M69,58l7,-3M69,63l8,1');
-      c.lineWidth = 3.6;
-      P('M40,29l-2,8M50,26v9M60,29l2,8M33,40l-6,-2M67,40l6,-2');
-      c.lineWidth = 4.4;
-    } else if (id === 'eagle') {
-      // 날개를 편 독수리
-      F('M50,22a7.5,7.5 0 1 0 0.1,0');
-      F('M43,19L33,25L43,30Z');
-      // 몸통
-      F('M50,28C43,38 42,52 45,62L55,62C58,52 57,38 50,28Z');
-      // 꼬리깃
-      F('M50,58L64,80L57,80L50,71L43,80L36,80Z');
-      // 좌우 날개
-      F('M46,36C32,27 17,24 4,29C11,41 26,50 44,52Z');
-      F('M54,36C68,27 83,24 96,29C89,41 74,50 56,52Z');
-      // 깃 결
-      c.lineWidth = 2.2;
-      P('M20,32l-2,8M30,36l-1,9M40,43l0,6M80,32l2,8M70,36l1,9M60,43l0,6');
-    } else if (id === 'dragon') {
-      // 윗턱 · 머리
-      P('M14,46C15,34 25,25 38,25C44,25 49,27 53,30L47,17L57,24L62,11L64,26C72,29 77,36 78,45L92,44L82,53C83,65 76,75 64,79C50,84 32,80 22,70C17,64 14,55 14,46Z');
-      // 아랫턱
-      P('M18,58C28,66 42,69 54,66L62,73L52,78C40,80 26,72 18,58Z');
-      // 이빨
-      F('M34,62l3,7l3,-6ZM45,64l3,7l3,-6Z');
-      // 눈 · 뿔 · 수염
-      F('M64,40m-3.2,0a3.4,3 0 1 0 6.8,0a3.4,3 0 1 0 -6.8,0');
-      c.lineWidth = 3.2;
-      P('M30,28C26,21 27,15 31,10');
-      P('M80,46C89,48 94,56 92,66M82,40C90,37 96,40 98,46');
-      P('M22,44l-9,-4M22,52l-9,2');
-      c.lineWidth = 4.4;
-    } else if (id === 'owl') {
-      P('M50,17C40,17 32,23 29,32L19,20L21,41C17,49 17,60 21,68C27,80 38,87 50,87C62,87 73,80 79,68C83,60 83,49 79,41L81,20L71,32C68,23 60,17 50,17Z');
-      P('M40,50a9,9 0 1 0 0.1,0M60,50a9,9 0 1 0 0.1,0');
-      F('M40,50m-3.2,0a3.2,3.2 0 1 0 6.4,0a3.2,3.2 0 1 0 -6.4,0');
-      F('M60,50m-3.2,0a3.2,3.2 0 1 0 6.4,0a3.2,3.2 0 1 0 -6.4,0');
-      F('M50,55l-4,7l4,5l4,-5Z');
-      c.lineWidth = 3.2;
-      P('M34,72c4,5 10,8 16,8M66,72c-4,5 -10,8 -16,8');
-      c.lineWidth = 4.4;
-    } else if (id === 'cat') {
-      P('M50,25C42,25 36,29 33,35L25,13L23,38C19,46 19,57 24,67C30,78 39,84 50,84C61,84 70,78 76,67C81,57 81,46 77,38L75,13L67,35C64,29 58,25 50,25Z');
-      F('M38,50m-2.6,0a2.6,2.6 0 1 0 5.2,0a2.6,2.6 0 1 0 -5.2,0');
-      F('M62,50m-2.6,0a2.6,2.6 0 1 0 5.2,0a2.6,2.6 0 1 0 -5.2,0');
-      F('M50,58l-3.4,3.4l3.4,2.6l3.4,-2.6Z');
-      c.lineWidth = 3.2;
-      P('M50,64v3M50,67c-2.4,3 -6,3 -8,1M50,67c2.4,3 6,3 8,1M32,58l-10,-2M32,63l-10,2M68,58l10,-2M68,63l10,2');
-      c.lineWidth = 4.4;
-    } else if (id === 'fox') {
-      P('M50,19L29,9L32,36C24,46 24,61 33,71L50,87L67,71C76,61 76,46 68,36L71,9Z');
-      F('M41,47m-2.8,0a2.8,2.8 0 1 0 5.6,0a2.8,2.8 0 1 0 -5.6,0');
-      F('M59,47m-2.8,0a2.8,2.8 0 1 0 5.6,0a2.8,2.8 0 1 0 -5.6,0');
-      F('M50,55l-3.6,3.6l3.6,3l3.6,-3Z');
-      c.lineWidth = 3.2;
-      P('M50,62v4M50,66c-4,4 -10,5 -14,3M50,66c4,4 10,5 14,3');
-      c.lineWidth = 4.4;
-    } else if (id === 'crown') {
-      P('M11,74L16,27L34,44L50,16L66,44L84,27L89,74Z');
-      c.lineWidth = 4;
-      P('M15,82h70');
-      F('M50,10m-4,0a4,4 0 1 0 8,0a4,4 0 1 0 -8,0M15,22m-3.4,0a3.4,3.4 0 1 0 6.8,0a3.4,3.4 0 1 0 -6.8,0M85,22m-3.4,0a3.4,3.4 0 1 0 6.8,0a3.4,3.4 0 1 0 -6.8,0');
-    }
-    c.restore();
-  }
-
-  /* ---------- 이니셜 ---------- */
-  function initials(name, mono) {
-    const s = (mono || '').trim();
-    if (s && s.length <= 3) return s.toUpperCase();
-    const n = (name || '').trim();
-    if (!n) return '';
-    if (isKo(n)) return [...n][0];
-    const words = n.split(/\s+/).filter(Boolean);
-    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
-    return n.slice(0, 2).toUpperCase();
-  }
-
-  /* ---------- 디자인 ---------- */
-  function inkPaint(c, color, vw, vh) {
-    if (!color.grad) return color.ink;
-    const g = c.createLinearGradient(0, 0, vw, vh);
-    g.addColorStop(0, color.light);
-    g.addColorStop(0.45, color.ink);
-    g.addColorStop(1, color.dark);
-    return g;
-  }
-
-  function drawDesign(c, id, o, vw, vh, frame) {
-    const color = o.color || COLORS[0];
-    const paint = inkPaint(c, color, vw, vh);
-    const name = (o.name || '').trim();
-    const sub = (o.sub || '').trim();
-    const mono = initials(name, o.mono);
-    const ko = isKo(name || mono);
-    const serif = ko ? 'Nanum Myeongjo' : 'Cormorant Garamond';
-    const serifW = ko ? 700 : 600;
-
-    if (id === 'sign') {
-      // 서명 + 낙관
-      const sig = window.Signa.build(name || '싸인', 'flow', '#1e2836', '#8a6a2a');
-      const tmp = document.createElement('canvas');
-      tmp.width = 1000; tmp.height = 340;
-      C.paintOps(tmp.getContext('2d'), sig.ops, sig.vb, 1000, 340);
-      c.drawImage(tmp, 70, 120, 1010, 343);
-      const sx = 1150, sy = 300, rr = 132;
-      c.strokeStyle = paint; c.lineWidth = 15;
-      c.beginPath(); c.arc(sx, sy, rr, 0, Math.PI * 2); c.stroke();
-      c.lineWidth = 2.4; c.globalAlpha = 0.85;
-      c.beginPath(); c.arc(sx, sy, rr - 15, 0, Math.PI * 2); c.stroke();
-      c.globalAlpha = 1;
-      animal(c, o.animal, sx, sy - 42, 86, paint);
-      sealChar(c, sx, sy + 62, 62, paint);
-      c.strokeStyle = paint; c.lineWidth = 3; c.globalAlpha = 0.5;
-      c.beginPath(); c.moveTo(1010, 300); c.lineTo(1030, 300); c.stroke();
-      c.globalAlpha = 1;
-      return;
-    }
-
-    // 손으로 찍은 듯한 미세 기울기
-    if (id !== 'minimal') {
-      c.save();
-      c.translate(vw / 2, vh / 2);
-      c.rotate((-1.6 * Math.PI) / 180);
-      c.translate(-vw / 2, -vh / 2);
-    }
-
-    if (id === 'classic') {
-      c.strokeStyle = paint; c.lineWidth = 30;
-      c.beginPath(); c.arc(500, 500, 428, 0, Math.PI * 2); c.stroke();
-      c.lineWidth = 3; c.globalAlpha = 0.75;
-      c.beginPath(); c.arc(500, 500, 386, 0, Math.PI * 2); c.stroke();
-      c.globalAlpha = 1;
-      animal(c, o.animal, 500, 292, 205, paint);
-      const s1 = fitSize(c, name, serif, serifW, 178, 590, 6);
-      text(c, name, 500, 566, s1, serif, serifW, paint, 'center', 6);
-      sealChar(c, 500, 772, 96, paint);
-    } else if (id === 'double') {
-      c.strokeStyle = paint; c.lineWidth = 12;
-      c.beginPath(); c.arc(500, 500, 442, 0, Math.PI * 2); c.stroke();
-      c.lineWidth = 3;
-      c.beginPath(); c.arc(500, 500, 404, 0, Math.PI * 2); c.stroke();
-      animal(c, o.animal, 500, 226, 128, paint);
-      const isMonoKo = isKo(mono);
-      const mSize = [...mono].length >= 2 ? 168 : 236;
-      text(c, mono, 500, 500, mSize, isMonoKo ? 'Nanum Myeongjo' : 'Cinzel', isMonoKo ? 800 : 600, paint, 'center', 2);
-      const s2 = fitSize(c, name, serif, serifW, 92, 560, 8);
-      if (name && name !== mono) text(c, name, 500, 640, s2, serif, serifW, paint, 'center', 8);
-      c.lineWidth = 3; c.globalAlpha = 0.75;
-      c.beginPath(); c.moveTo(392, 664); c.lineTo(608, 664); c.stroke();
-      c.globalAlpha = 1;
-      sealChar(c, 500, 774, 74, paint);
-    } else if (id === 'oval') {
-      c.strokeStyle = paint; c.lineWidth = 26;
-      c.beginPath(); c.ellipse(500, 500, 452, 374, 0, 0, Math.PI * 2); c.stroke();
-      c.lineWidth = 2.6; c.globalAlpha = 0.7;
-      c.beginPath(); c.ellipse(500, 500, 414, 338, 0, 0, Math.PI * 2); c.stroke();
-      c.globalAlpha = 1;
-      animal(c, o.animal, 500, 288, 150, paint);
-      const bo = ko ? 'Gaegu' : 'Parisienne';
-      const s3 = fitSize(c, name, bo, 400, 196, 600, 0);
-      text(c, name, 500, 556, s3, bo, 500, paint, 'center', 0);
-      sealChar(c, 500, 710, 88, paint);
-    } else if (id === 'reverse') {
-      // 붉은 바탕에 글씨를 음각
-      c.fillStyle = paint;
-      c.beginPath(); c.arc(500, 500, 430, 0, Math.PI * 2); c.fill();
-      const cw = frame.W, ch = frame.H;
-      const tmp = document.createElement('canvas');
-      tmp.width = cw; tmp.height = ch;
-      const t = tmp.getContext('2d');
-      t.setTransform(frame.s, 0, 0, frame.s, frame.ox, frame.oy);
-      t.translate(vw / 2, vh / 2); t.rotate((-1.6 * Math.PI) / 180); t.translate(-vw / 2, -vh / 2);
-      t.strokeStyle = '#000'; t.fillStyle = '#000'; t.lineWidth = 3;
-      t.beginPath(); t.arc(500, 500, 388, 0, Math.PI * 2); t.stroke();
-      animal(t, o.animal, 500, 300, 200, '#000');
-      const s4 = fitSize(t, name, serif, serifW, 168, 560, 6);
-      text(t, name, 500, 566, s4, serif, serifW, '#000', 'center', 6);
-      sealChar(t, 500, 772, 92, '#000');
-      c.save();
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.globalCompositeOperation = 'destination-out';
-      c.drawImage(tmp, 0, 0);
-      c.restore();
-    } else if (id === 'square') {
-      c.strokeStyle = paint; c.lineWidth = 30;
-      roundRectPath(c, 148, 128, 704, 704, 26); c.stroke();
-      c.lineWidth = 3; c.globalAlpha = 0.7;
-      roundRectPath(c, 190, 170, 620, 620, 16); c.stroke();
-      c.globalAlpha = 1;
-      animal(c, o.animal, 500, 312, 186, paint);
-      const s5 = fitSize(c, name, serif, serifW, 152, 560, 5);
-      text(c, name, 500, 556, s5, serif, serifW, paint, 'center', 5);
-      if (sub) {
-        const s6 = fitSize(c, sub.toUpperCase(), 'Montserrat', 500, 34, 540, 10);
-        text(c, sub.toUpperCase(), 500, 626, s6, 'Montserrat', 500, paint, 'center', 10);
-      }
-      c.lineWidth = 2.6; c.globalAlpha = 0.6;
-      c.beginPath(); c.moveTo(376, 668); c.lineTo(624, 668); c.stroke();
-      c.globalAlpha = 1;
-      sealChar(c, 500, 776, 74, paint);
-    } else if (id === 'minimal') {
-      c.strokeStyle = paint; c.lineWidth = 7;
-      roundRectPath(c, 132, 132, 736, 736, 120); c.stroke();
-      c.lineWidth = 2; c.globalAlpha = 0.55;
-      roundRectPath(c, 186, 186, 628, 628, 86); c.stroke();
-      c.globalAlpha = 1;
-      animal(c, o.animal, 500, 330, 208, paint);
-      const fam = ko ? 'Gowun Batang' : 'Montserrat';
-      const wt = ko ? 700 : 500;
-      const s7 = fitSize(c, name, fam, wt, ko ? 132 : 106, 600, 12);
-      text(c, name, 500, 592, s7, fam, wt, paint, 'center', 12);
-      c.globalAlpha = 0.8;
-      sealChar(c, 500, 726, 62, paint);
-      c.globalAlpha = 1;
-    } else if (id === 'hex') {
-      c.strokeStyle = paint; c.lineWidth = 24;
-      hexPath(c, 500, 500, 446); c.stroke();
-      c.lineWidth = 3; c.globalAlpha = 0.7;
-      hexPath(c, 500, 500, 404); c.stroke();
-      c.globalAlpha = 1;
-      animal(c, o.animal, 500, 300, 190, paint);
-      const s8 = fitSize(c, name, serif, serifW, 148, 540, 5);
-      text(c, name, 500, 566, s8, serif, serifW, paint, 'center', 5);
-      sealChar(c, 500, 748, 78, paint);
-    }
-
-    if (id !== 'minimal') c.restore();
-  }
-
-  function roundRectPath(c, x, y, w, h, r) {
-    c.beginPath();
-    c.moveTo(x + r, y);
-    c.lineTo(x + w - r, y);
-    c.quadraticCurveTo(x + w, y, x + w, y + r);
-    c.lineTo(x + w, y + h - r);
-    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    c.lineTo(x + r, y + h);
-    c.quadraticCurveTo(x, y + h, x, y + h - r);
-    c.lineTo(x, y + r);
-    c.quadraticCurveTo(x, y, x + r, y);
-    c.closePath();
-  }
-  function hexPath(c, cx, cy, r) {
-    c.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const a = (Math.PI * 2 * i) / 6 - Math.PI / 2;
-      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
-      if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
-    }
-    c.closePath();
-  }
-
   /* ---------- 렌더 ---------- */
   function render(ctx, W, H, o) {
-    const d = DESIGNS.find((x) => x.id === o.design) || DESIGNS[0];
-    const vw = d.vb[0], vh = d.vb[1];
-    const s = Math.min(W / vw, H / vh);
-    const ox = (W - vw * s) / 2, oy = (H - vh * s) / 2;
-
+    o = o || {};
+    const r = build(o);
     const off = document.createElement('canvas');
     off.width = W; off.height = H;
     const c = off.getContext('2d');
-    c.setTransform(s, 0, 0, s, ox, oy);
-
-    if (o.bleed !== false) {
-      c.save();
-      try { c.filter = `blur(${Math.max(1, 3 * s)}px)`; } catch (e) {}
-      c.globalAlpha = 0.22;
-      drawDesign(c, d.id, o, vw, vh, { s, ox, oy, W, H });
-      c.restore();
-      c.setTransform(s, 0, 0, s, ox, oy);
-      c.globalAlpha = 1;
-    }
-    drawDesign(c, d.id, o, vw, vh, { s, ox, oy, W, H });
-
-    if (o.texture !== false) applyTexture(off.getContext('2d'), W, H, o.textureStrength || 1);
+    C.paintOps(c, r.ops, r.vb, W, H);
+    if (o.texture !== false) applyTexture(c, W, H, o.textureStrength || 1);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(off, 0, 0);
   }
 
-  return { COLORS, ANIMALS, DESIGNS, initials, render, animal };
+  return { COLORS, DESIGNS, MODES, build, render, layoutText, rowsOf };
 })();

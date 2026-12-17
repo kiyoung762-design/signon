@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이니셜랩 — 나만의 싸인·심볼·전자도장</title>
 <meta name="theme-color" content="#070d18">
-<meta name="description" content="이름만 넣으면 8가지 싸인, 8가지 심볼·로고, 동물이 새겨진 8가지 퓨전 전자도장이 0.1초에. 따라 그리기 연습과 투명 PNG·SVG 저장까지.">
+<meta name="description" content="이름만 넣으면 손으로 그은 8가지 싸인, 8가지 브랜드 로고, 동물·상징 실루엣에 이름이 새겨진 8가지 퓨전 도장이 0.1초에. 따라 그리기 연습과 투명 PNG·SVG 저장까지.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="이니셜랩">
 <meta property="og:title" content="이니셜랩 — 나만의 싸인·심볼·전자도장">
-<meta property="og:description" content="이름 하나로 8가지 싸인, 8가지 심볼·로고, 동물이 새겨진 8가지 퓨전 전자도장.">
+<meta property="og:description" content="이름 하나로 8가지 싸인, 8가지 브랜드 로고, 실루엣에 이름이 새겨진 8가지 퓨전 도장.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -91,7 +91,7 @@
     <section class="panel" id="panel-symbol">
       <div class="hero">
         <h2>이니셜 하나로,<br><span class="gold-text">브랜드의 얼굴</span></h2>
-        <p>심볼·모노그램부터 상호가 들어간 회사 로고까지.</p>
+        <p>면 채움 배지·두 톤·컷아웃·리본까지, 상표로 바로 쓸 8가지.</p>
       </div>
 
       <div class="field-row">
@@ -122,7 +122,7 @@
         </div>
       </div>
 
-      <div class="section-head"><h3>심볼 스타일</h3><span>8가지</span></div>
+      <div class="section-head"><h3>로고 스타일</h3><span>8가지</span></div>
       <div class="grid style-grid" id="symGrid"></div>
 
       <div class="section-head"><h3>컬러 프리셋</h3></div>
@@ -149,31 +149,28 @@
     <!-- ================= 퓨전 전자도장 ================= -->
     <section class="panel" id="panel-stamp">
       <div class="hero">
-        <h2>찍는 순간,<br><span class="gold-text">품격이 남습니다</span></h2>
-        <p>동물·상징까지 새겨진 8가지 퓨전 전자도장.</p>
+        <h2>모양이 곧 도장,<br><span class="gold-text">이름이 새겨지다</span></h2>
+        <p>악어·호랑이·부엉이부터 산·나뭇잎·방패·한옥까지 8가지 실루엣에 이름이 꽉 차게.</p>
       </div>
 
       <div class="field">
         <label for="stName">이름 · 상호</label>
-        <input id="stName" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="예: 김기영 / 디딤에너지">
+        <input id="stName" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="예: 김기영">
+        <p class="hint">2~4글자면 실루엣 안에 2행 전각으로 배치되고, 긴 상호는 한 줄로 새겨집니다.</p>
       </div>
-      <div class="field">
-        <label for="stSub">영문 · 업종 <span class="opt">선택</span></label>
-        <input id="stSub" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="ENERGY &amp; HVAC">
-      </div>
-
-      <div class="section-head"><h3>동물 · 상징</h3><span id="stAnimalLabel">8종 자동 배치</span></div>
-      <div class="chips animal-chips" id="stAnimals"></div>
 
       <div class="preview-card">
-        <div class="preview-head"><span>미리보기</span><span class="tag" id="stDesignName">클래식 원형 인감</span></div>
+        <div class="preview-head"><span>미리보기</span><span class="tag" id="stDesignName">호랑이</span></div>
         <div class="preview-paper stamp-paper" id="stPaper">
           <canvas id="stMain"></canvas>
         </div>
       </div>
 
-      <div class="section-head"><h3>도장 스타일</h3><span>8가지</span></div>
-      <div class="grid style-grid" id="stGrid"></div>
+      <div class="section-head"><h3>새기는 방식</h3><span id="stModeLabel">음각</span></div>
+      <div class="chips" id="stModes"></div>
+
+      <div class="section-head"><h3>실루엣 8종</h3><span>동물 4 · 상징 4</span></div>
+      <div class="grid style-grid stamp-grid" id="stGrid"></div>
 
       <div class="section-head"><h3>인주 색</h3></div>
       <div class="swatches color-swatches" id="stColors"></div>
@@ -184,10 +181,10 @@
       </div>
 
       <div class="btn-grid">
-        <button class="btn primary span2" id="stPng">투명 PNG 저장</button>
+        <button class="btn primary span2" id="stPng">투명 PNG 저장 (레이저 각인용)</button>
         <button class="btn gold span2" id="stSave">보관함에 저장</button>
       </div>
-      <p class="foot-note">배경 투명 PNG(1024×1024) · 명함·계약서·간판 어디에나 찍어 넣을 수 있습니다.</p>
+      <p class="foot-note">배경 투명 PNG(1024×1024) · 실루엣과 글자가 분리되어 각인·명함·계약서에 바로 쓸 수 있습니다.</p>
     </section>
 
     <!-- ================= 보관함 ================= -->
@@ -273,6 +270,8 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/core.js"></script>
+<script src="js/pen.js"></script>
+<script src="js/glyphs.js"></script>
 <script src="js/signature.js"></script>
 <script src="js/symbol.js"></script>
 <script src="js/stamp.js"></script>

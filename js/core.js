@@ -69,6 +69,8 @@ window.Core = (function () {
       ctx.rotate((op.rot[2] * Math.PI) / 180);
       ctx.translate(-op.rot[0], -op.rot[1]);
     }
+    const erased = !!op.erase;
+    if (erased) { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; }
     if (op.alpha != null && op.alpha !== 1) ctx.globalAlpha = op.alpha;
 
     if (op.t === 'path') {
@@ -101,18 +103,22 @@ window.Core = (function () {
       const x0 = op.anchor === 'c' ? op.x - w / 2 : op.x;
       ctx.translate(x0, op.y);
       if (op.lean) ctx.transform(1, 0, -Math.tan((op.lean * Math.PI) / 180), 1, 0, 0);
+      if (op.strokeW) { ctx.lineWidth = op.strokeW; ctx.strokeStyle = op.fill; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; }
       if (op.spacing) {
         let cx = 0;
         for (const ch of [...op.str]) {
           ctx.fillText(ch, cx, 0);
+          if (op.strokeW) ctx.strokeText(ch, cx, 0);
           cx += ctx.measureText(ch).width + op.spacing;
         }
       } else {
         ctx.fillText(op.str, 0, 0);
+        if (op.strokeW) ctx.strokeText(op.str, 0, 0);
       }
       ctx.restore();
     }
     if (op.alpha != null && op.alpha !== 1) ctx.globalAlpha = 1;
+    if (erased) ctx.restore();
     if (op.rot) ctx.restore();
   }
 
